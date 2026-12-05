@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T20:39:53.359140+00:00",
-  "elapsed_seconds": 4.0,
+  "generated_at": "2026-12-05T20:41:02.354910+00:00",
+  "elapsed_seconds": 3.9,
   "dataset": {
     "total_clusters": 11,
     "live_polymarket_clusters": 8,
@@ -8,12 +8,12 @@
     "gold_set_pairs_exported": 25
   },
   "latency_summary_ms": {
-    "avg_clob_fetch_ms": 393.55,
-    "avg_z3_lp_gate_ms": 8.83,
-    "max_z3_lp_gate_ms": 12.57,
-    "avg_data_to_submit_ms": 402.38,
-    "avg_llm_cached_or_cold_ms": 1.99,
-    "avg_total_e2e_ms": 404.37
+    "avg_clob_fetch_ms": 391.02,
+    "avg_z3_lp_gate_ms": 9.26,
+    "max_z3_lp_gate_ms": 14.84,
+    "avg_data_to_submit_ms": 400.28,
+    "avg_llm_cached_or_cold_ms": 1.95,
+    "avg_total_e2e_ms": 402.23
   },
   "summary": [
     {
@@ -24,17 +24,17 @@
       "fake_profit_usd": 0.0,
       "missed_opportunities": 0,
       "profit_overestimation_usd": 0.0,
-      "true_valid_profit_usd": 18.51
+      "true_valid_profit_usd": 19.29
     },
     {
       "variant_key": "2_wo_verifier",
       "variant_label": "w/o Adversarial Verifier",
       "clusters_evaluated": 11,
       "false_arb_count": 1,
-      "fake_profit_usd": 15.69,
+      "fake_profit_usd": 16.28,
       "missed_opportunities": 0,
       "profit_overestimation_usd": 0.0,
-      "true_valid_profit_usd": 18.51
+      "true_valid_profit_usd": 19.29
     },
     {
       "variant_key": "3_wo_z3_pairwise_only",
@@ -44,7 +44,7 @@
       "fake_profit_usd": 0.0,
       "missed_opportunities": 1,
       "profit_overestimation_usd": 0.0,
-      "true_valid_profit_usd": 8.91
+      "true_valid_profit_usd": 9.61
     },
     {
       "variant_key": "4_simplified_lp",
@@ -53,8 +53,8 @@
       "false_arb_count": 0,
       "fake_profit_usd": 0.0,
       "missed_opportunities": 0,
-      "profit_overestimation_usd": 14.08,
-      "true_valid_profit_usd": 18.51
+      "profit_overestimation_usd": 13.3,
+      "true_valid_profit_usd": 19.29
     }
   ],
   "details": {
@@ -62,12 +62,12 @@
       {
         "cluster_id": "curated_temporal_transitive",
         "decision": "AUTO_EXECUTE",
-        "reported_profit": 14.37,
+        "reported_profit": 14.94,
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
         "overestimation_usd": 0.0,
-        "true_valid_profit_usd": 14.37
+        "true_valid_profit_usd": 14.94
       },
       {
         "cluster_id": "curated_adversarial_trap",
@@ -82,12 +82,12 @@
       {
         "cluster_id": "curated_mutual_exclusion_thin_book",
         "decision": "HUMAN_APPROVAL",
-        "reported_profit": 4.14,
+        "reported_profit": 4.35,
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
         "overestimation_usd": 0.0,
-        "true_valid_profit_usd": 4.14
+        "true_valid_profit_usd": 4.35
       },
       {
         "cluster_id": "kraken-ipo-in-2025",
@@ -174,19 +174,19 @@
       {
         "cluster_id": "curated_temporal_transitive",
         "decision": "AUTO_EXECUTE",
-        "reported_profit": 14.37,
+        "reported_profit": 14.94,
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
         "overestimation_usd": 0.0,
-        "true_valid_profit_usd": 14.37
+        "true_valid_profit_usd": 14.94
       },
       {
         "cluster_id": "curated_adversarial_trap",
         "decision": "AUTO_EXECUTE",
-        "reported_profit": 15.69,
+        "reported_profit": 16.28,
         "false_arb": true,
-        "fake_profit_usd": 15.69,
+        "fake_profit_usd": 16.28,
         "missed_opportunity": false,
         "overestimation_usd": 0.0,
         "true_valid_profit_usd": 0.0
@@ -194,12 +194,12 @@
       {
         "cluster_id": "curated_mutual_exclusion_thin_book",
         "decision": "HUMAN_APPROVAL",
-        "reported_profit": 4.14,
+        "reported_profit": 4.35,
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
         "overestimation_usd": 0.0,
-        "true_valid_profit_usd": 4.14
+        "true_valid_profit_usd": 4.35
       },
       {
         "cluster_id": "kraken-ipo-in-2025",
@@ -286,12 +286,12 @@
       {
         "cluster_id": "curated_temporal_transitive",
         "decision": "AUTO_EXECUTE",
-        "reported_profit": 4.77,
+        "reported_profit": 5.26,
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": true,
         "overestimation_usd": 0.0,
-        "true_valid_profit_usd": 4.77
+        "true_valid_profit_usd": 5.26
       },
       {
         "cluster_id": "curated_adversarial_trap",
@@ -306,12 +306,12 @@
       {
         "cluster_id": "curated_mutual_exclusion_thin_book",
         "decision": "AUTO_EXECUTE",
-        "reported_profit": 4.14,
+        "reported_profit": 4.35,
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
         "overestimation_usd": 0.0,
-        "true_valid_profit_usd": 4.14
+        "true_valid_profit_usd": 4.35
       },
       {
         "cluster_id": "kraken-ipo-in-2025",
@@ -402,8 +402,8 @@
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
-        "overestimation_usd": 3.28,
-        "true_valid_profit_usd": 14.37
+        "overestimation_usd": 2.71,
+        "true_valid_profit_usd": 14.94
       },
       {
         "cluster_id": "curated_adversarial_trap",
@@ -422,8 +422,8 @@
         "false_arb": false,
         "fake_profit_usd": 0.0,
         "missed_opportunity": false,
-        "overestimation_usd": 10.8,
-        "true_valid_profit_usd": 4.14
+        "overestimation_usd": 10.59,
+        "true_valid_profit_usd": 4.35
       },
       {
         "cluster_id": "kraken-ipo-in-2025",
