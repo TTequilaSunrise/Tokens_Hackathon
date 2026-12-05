@@ -46,18 +46,30 @@ def extract_market_deadline(m: MarketInfo) -> Optional[datetime]:
     return None
 
 
+def _parse_iso_end_date(m: MarketInfo) -> Optional[datetime]:
+    if not m.end_date:
+        return None
+    try:
+        dt = datetime.fromisoformat(m.end_date.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
 def filter_deterministic_edge_errors(
     markets: List[MarketInfo],
     edges: List[LogicEdge],
 ) -> Tuple[List[LogicEdge], List[LogicEdge]]:
     """
     Deterministic sanity guardrail before Z3:
-      - For IMPLIES edges between deadline-nested markets, if source_deadline > target_deadline
-        (strictly later deadline cannot imply strictly earlier deadline), reject the hallucinated edge!
+      - For IMPLIES edges between deadline-nested markets, if source_deadline is strictly later
+        than target_deadline (beyond UTC/ET midnight tolerance), reject the hallucinated edge!
+      - If both markets share the same ISO end_date (within 24h), never treat them as reversed.
       - Returns (accepted_edges, rejected_edges).
     """
     mkt_map = {m.id: m for m in markets}
     deadlines = {m.id: extract_market_deadline(m) for m in markets}
+    raw_ends = {m.id: _parse_iso_end_date(m) for m in markets}
 
     accepted: List[LogicEdge] = []
     rejected: List[LogicEdge] = []
@@ -68,9 +80,21 @@ def filter_deterministic_edge_errors(
             continue
 
         if e.relation == "IMPLIES" and e.source in mkt_map and e.target in mkt_map:
+            re_src = raw_ends.get(e.source)
+            re_dst = raw_ends.get(e.target)
+            same_iso_end = (
+                re_src is not None
+                and re_dst is not None
+                and abs((re_src - re_dst).total_seconds()) <= 86400
+            )
             d_src = deadlines.get(e.source)
             d_dst = deadlines.get(e.target)
-            if d_src and d_dst and d_src > d_dst:
+            if (
+                not same_iso_end
+                and d_src
+                and d_dst
+                and (d_src - d_dst).total_seconds() > 36 * 3600
+            ):
                 bad = e.model_copy(
                     update={
                         "rejected": True,

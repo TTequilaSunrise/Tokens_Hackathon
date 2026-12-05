@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-05T22:42:01.922085+00:00",
+  "timestamp": "2026-12-05T22:46:44.840601+00:00",
   "total_pairs": 46,
-  "elapsed_sec": 178.07,
-  "accuracy_pct": 84.8,
-  "precision_pct": 96.2,
-  "recall_pct": 80.6,
-  "f1_pct": 87.7,
+  "elapsed_sec": 33.37,
+  "accuracy_pct": 93.5,
+  "precision_pct": 96.7,
+  "recall_pct": 93.5,
+  "f1_pct": 95.1,
   "counts": {
-    "tp": 25,
+    "tp": 29,
     "fp": 1,
-    "fn": 6,
+    "fn": 2,
     "tn": 14
   },
   "per_category": {
@@ -39,11 +39,11 @@
     },
     "CROSS_EVENT_SEMANTIC": {
       "total": 7,
-      "correct": 3,
+      "correct": 7,
       "fp": 0,
-      "fn": 4,
+      "fn": 0,
       "wrong_type": 0,
-      "accuracy_pct": 42.9
+      "accuracy_pct": 100.0
     },
     "HARD_NEGATIVE_CORRELATED": {
       "total": 8,
@@ -77,7 +77,7 @@
       "surviving_edges": [],
       "verifier_ambiguity": "NONE",
       "verifier_counterexample": "",
-      "latency_ms": 1.4
+      "latency_ms": 1.0
     },
     {
       "pair_id": 22,
@@ -97,87 +97,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 2044.5
-    },
-    {
-      "pair_id": 33,
-      "category": "CROSS_EVENT_SEMANTIC",
-      "q_a": "Will Bitcoin dip to $40,000 in December?",
-      "q_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "expected": "IMPLIES",
-      "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
-      "raw_edges": [
-        "m1->m2:IMPLIES"
-      ],
-      "det_drops": [
-        "m1->m2:IMPLIES"
-      ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 974.8
-    },
-    {
-      "pair_id": 34,
-      "category": "CROSS_EVENT_SEMANTIC",
-      "q_a": "Will Bitcoin reach $100,000 in December?",
-      "q_b": "Will Bitcoin reach $100,000 by December 31, 2026?",
-      "expected": "IMPLIES",
-      "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
-      "raw_edges": [
-        "m1->m2:IMPLIES"
-      ],
-      "det_drops": [
-        "m1->m2:IMPLIES"
-      ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 5933.1
-    },
-    {
-      "pair_id": 35,
-      "category": "CROSS_EVENT_SEMANTIC",
-      "q_a": "Will Ethereum reach $3,000 in December?",
-      "q_b": "Will Ethereum reach $3,000 by December 31, 2026?",
-      "expected": "IMPLIES",
-      "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
-      "raw_edges": [
-        "m1->m2:IMPLIES"
-      ],
-      "det_drops": [
-        "m1->m2:IMPLIES"
-      ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 817.0
-    },
-    {
-      "pair_id": 36,
-      "category": "CROSS_EVENT_SEMANTIC",
-      "q_a": "Will Ethereum dip to $700 in December?",
-      "q_b": "Will Ethereum dip to $700 by December 31, 2026?",
-      "expected": "IMPLIES",
-      "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
-      "raw_edges": [
-        "m1->m2:IMPLIES"
-      ],
-      "det_drops": [
-        "m1->m2:IMPLIES"
-      ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 728.2
+      "latency_ms": 2.2
     },
     {
       "pair_id": 45,
@@ -197,7 +117,7 @@
       ],
       "verifier_ambiguity": "AMBIGUOUS",
       "verifier_counterexample": null,
-      "latency_ms": 1870.6
+      "latency_ms": 2.2
     }
   ],
   "all_results": [
@@ -219,7 +139,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 3.1
+      "latency_ms": 3.6
     },
     {
       "pair_id": 2,
@@ -239,7 +159,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.8
+      "latency_ms": 2.2
     },
     {
       "pair_id": 3,
@@ -259,7 +179,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.9
+      "latency_ms": 2.2
     },
     {
       "pair_id": 4,
@@ -279,7 +199,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.8
+      "latency_ms": 2.2
     },
     {
       "pair_id": 5,
@@ -299,7 +219,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.9
+      "latency_ms": 2.1
     },
     {
       "pair_id": 6,
@@ -319,7 +239,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.8
+      "latency_ms": 2.2
     },
     {
       "pair_id": 7,
@@ -339,7 +259,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.9
+      "latency_ms": 2.1
     },
     {
       "pair_id": 8,
@@ -359,7 +279,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.7
+      "latency_ms": 2.2
     },
     {
       "pair_id": 9,
@@ -375,7 +295,7 @@
       "surviving_edges": [],
       "verifier_ambiguity": "NONE",
       "verifier_counterexample": "",
-      "latency_ms": 0.8
+      "latency_ms": 1.0
     },
     {
       "pair_id": 10,
@@ -395,7 +315,7 @@
       ],
       "verifier_ambiguity": "INCOMPATIBLE",
       "verifier_counterexample": "m1 and m2 are identical markets referencing the exact same question ('Will the Fed increase interest rates by 25 bps after the December 2026 meeting?'). Therefore, m1 is 'Will increase by 25 bps' and m2 is also 'Will increase by 25 bps'. They cannot be mutually exclusive because they represent the exact same event.",
-      "latency_ms": 2.0
+      "latency_ms": 2.2
     },
     {
       "pair_id": 11,
@@ -415,7 +335,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.9
+      "latency_ms": 2.1
     },
     {
       "pair_id": 12,
@@ -435,7 +355,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 2015.8
+      "latency_ms": 2.1
     },
     {
       "pair_id": 13,
@@ -451,7 +371,7 @@
       "surviving_edges": [],
       "verifier_ambiguity": "NONE",
       "verifier_counterexample": "",
-      "latency_ms": 1.4
+      "latency_ms": 1.0
     },
     {
       "pair_id": 14,
@@ -471,7 +391,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 2.0
+      "latency_ms": 3.0
     },
     {
       "pair_id": 15,
@@ -491,7 +411,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.9
+      "latency_ms": 2.1
     },
     {
       "pair_id": 16,
@@ -511,7 +431,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.8
+      "latency_ms": 2.2
     },
     {
       "pair_id": 17,
@@ -531,7 +451,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1.8
+      "latency_ms": 2.0
     },
     {
       "pair_id": 18,
@@ -551,7 +471,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 901.7
+      "latency_ms": 2.1
     },
     {
       "pair_id": 19,
@@ -571,7 +491,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 917.7
+      "latency_ms": 2.2
     },
     {
       "pair_id": 20,
@@ -591,7 +511,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 935.5
+      "latency_ms": 2.6
     },
     {
       "pair_id": 21,
@@ -611,7 +531,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1659.3
+      "latency_ms": 2.3
     },
     {
       "pair_id": 22,
@@ -631,7 +551,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 2044.5
+      "latency_ms": 2.2
     },
     {
       "pair_id": 23,
@@ -651,7 +571,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1633.5
+      "latency_ms": 2.3
     },
     {
       "pair_id": 24,
@@ -671,7 +591,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1849.1
+      "latency_ms": 2.3
     },
     {
       "pair_id": 25,
@@ -691,7 +611,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1891.8
+      "latency_ms": 2.2
     },
     {
       "pair_id": 26,
@@ -711,7 +631,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1659.6
+      "latency_ms": 4.5
     },
     {
       "pair_id": 27,
@@ -731,7 +651,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1714.1
+      "latency_ms": 2.3
     },
     {
       "pair_id": 28,
@@ -751,7 +671,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1900.6
+      "latency_ms": 2.3
     },
     {
       "pair_id": 29,
@@ -771,7 +691,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1708.9
+      "latency_ms": 2.6
     },
     {
       "pair_id": 30,
@@ -791,7 +711,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1878.4
+      "latency_ms": 2.3
     },
     {
       "pair_id": 31,
@@ -811,7 +731,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1855.2
+      "latency_ms": 2.1
     },
     {
       "pair_id": 32,
@@ -833,7 +753,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 2110.5
+      "latency_ms": 2.2
     },
     {
       "pair_id": 33,
@@ -842,18 +762,18 @@
       "q_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
       "expected": "IMPLIES",
       "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
+      "predicted": "IMPLIES",
+      "correct": true,
       "raw_edges": [
         "m1->m2:IMPLIES"
       ],
-      "det_drops": [
+      "det_drops": [],
+      "surviving_edges": [
         "m1->m2:IMPLIES"
       ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 974.8
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1228.3
     },
     {
       "pair_id": 34,
@@ -862,18 +782,18 @@
       "q_b": "Will Bitcoin reach $100,000 by December 31, 2026?",
       "expected": "IMPLIES",
       "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
+      "predicted": "IMPLIES",
+      "correct": true,
       "raw_edges": [
         "m1->m2:IMPLIES"
       ],
-      "det_drops": [
+      "det_drops": [],
+      "surviving_edges": [
         "m1->m2:IMPLIES"
       ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 5933.1
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1114.9
     },
     {
       "pair_id": 35,
@@ -882,18 +802,18 @@
       "q_b": "Will Ethereum reach $3,000 by December 31, 2026?",
       "expected": "IMPLIES",
       "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
+      "predicted": "IMPLIES",
+      "correct": true,
       "raw_edges": [
         "m1->m2:IMPLIES"
       ],
-      "det_drops": [
+      "det_drops": [],
+      "surviving_edges": [
         "m1->m2:IMPLIES"
       ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 817.0
+      "verifier_ambiguity": "AMBIGUOUS",
+      "verifier_counterexample": null,
+      "latency_ms": 1085.1
     },
     {
       "pair_id": 36,
@@ -902,18 +822,18 @@
       "q_b": "Will Ethereum dip to $700 by December 31, 2026?",
       "expected": "IMPLIES",
       "expected_norm": "IMPLIES",
-      "predicted": "NONE",
-      "correct": false,
+      "predicted": "IMPLIES",
+      "correct": true,
       "raw_edges": [
         "m1->m2:IMPLIES"
       ],
-      "det_drops": [
+      "det_drops": [],
+      "surviving_edges": [
         "m1->m2:IMPLIES"
       ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 728.2
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1079.1
     },
     {
       "pair_id": 37,
@@ -927,13 +847,13 @@
       "raw_edges": [
         "m2->m1:IMPLIES"
       ],
-      "det_drops": [
+      "det_drops": [],
+      "surviving_edges": [
         "m2->m1:IMPLIES"
       ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 753.4
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 901.5
     },
     {
       "pair_id": 38,
@@ -947,13 +867,13 @@
       "raw_edges": [
         "m2->m1:IMPLIES"
       ],
-      "det_drops": [
+      "det_drops": [],
+      "surviving_edges": [
         "m2->m1:IMPLIES"
       ],
-      "surviving_edges": [],
-      "verifier_ambiguity": "NONE",
-      "verifier_counterexample": "",
-      "latency_ms": 749.2
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 842.8
     },
     {
       "pair_id": 39,
@@ -969,7 +889,7 @@
       "surviving_edges": [],
       "verifier_ambiguity": "NONE",
       "verifier_counterexample": "",
-      "latency_ms": 747.3
+      "latency_ms": 1.7
     },
     {
       "pair_id": 40,
@@ -989,7 +909,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1989.0
+      "latency_ms": 2.2
     },
     {
       "pair_id": 41,
@@ -1005,7 +925,7 @@
       "surviving_edges": [],
       "verifier_ambiguity": "NONE",
       "verifier_counterexample": "",
-      "latency_ms": 443.6
+      "latency_ms": 1.1
     },
     {
       "pair_id": 42,
@@ -1021,7 +941,7 @@
       "surviving_edges": [],
       "verifier_ambiguity": "NONE",
       "verifier_counterexample": "",
-      "latency_ms": 445.3
+      "latency_ms": 1.1
     },
     {
       "pair_id": 43,
@@ -1041,7 +961,7 @@
       ],
       "verifier_ambiguity": "AMBIGUOUS",
       "verifier_counterexample": null,
-      "latency_ms": 1739.4
+      "latency_ms": 2.2
     },
     {
       "pair_id": 44,
@@ -1061,7 +981,7 @@
       ],
       "verifier_ambiguity": "AMBIGUOUS",
       "verifier_counterexample": null,
-      "latency_ms": 1646.1
+      "latency_ms": 3.6
     },
     {
       "pair_id": 45,
@@ -1081,7 +1001,7 @@
       ],
       "verifier_ambiguity": "AMBIGUOUS",
       "verifier_counterexample": null,
-      "latency_ms": 1870.6
+      "latency_ms": 2.2
     },
     {
       "pair_id": 46,
@@ -1101,7 +1021,7 @@
       ],
       "verifier_ambiguity": "CLEAR",
       "verifier_counterexample": null,
-      "latency_ms": 1885.5
+      "latency_ms": 2.2
     }
   ]
 }
