@@ -47,9 +47,9 @@ ABLATION_MD = EVIDENCE_DIR / "ABLATION_SUMMARY.md"
 GOLD_TEMPLATE = EVIDENCE_DIR / "gold_set_template.json"
 
 
-async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str, str, List[MarketInfo]]]:
-    """Fetches real active non-negRisk multi-market Polymarket clusters with full rules & L2 asks."""
-    clusters: List[Tuple[str, str, List[MarketInfo]]] = []
+async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str, str, List[MarketInfo], float]]:
+    """Fetches real active non-negRisk multi-market Polymarket clusters with full rules, L2 asks, and CLOB fetch ms."""
+    clusters: List[Tuple[str, str, List[MarketInfo], float]] = []
     async with httpx.AsyncClient(headers=HEADERS, timeout=12.0) as client:
         resp = await client.get(
             GAMMA_EVENTS_URL,
@@ -78,13 +78,16 @@ async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str
             live_raw.sort(key=lambda m: float(m.get("liquidityNum") or 0.0), reverse=True)
             selected = live_raw[:4]
             markets: List[MarketInfo] = []
+            t_clob_start = time.perf_counter()
             for idx, m in enumerate(selected):
                 try:
                     tids = json.loads(m["clobTokenIds"])
                     if len(tids) < 2:
                         continue
-                    yr = await client.get(CLOB_BOOK_URL, params={"token_id": tids[0]})
-                    nr = await client.get(CLOB_BOOK_URL, params={"token_id": tids[1]})
+                    yr, nr = await asyncio.gather(
+                        client.get(CLOB_BOOK_URL, params={"token_id": tids[0]}),
+                        client.get(CLOB_BOOK_URL, params={"token_id": tids[1]}),
+                    )
                     if yr.status_code != 200 or nr.status_code != 200:
                         continue
                     y_lvls, y_best, y_depth = _parse_ask_levels(yr.json(), max_levels=3)
@@ -111,10 +114,11 @@ async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str
                         neg_risk=False,
                     )
                 )
+            clob_fetch_ms = round((time.perf_counter() - t_clob_start) * 1000.0, 2)
 
             if len(markets) >= 2:
                 cid = ev.get("slug") or f"poly_{ev.get('id')}"
-                clusters.append((cid, ev.get("title") or cid, markets))
+                clusters.append((cid, ev.get("title") or cid, markets, clob_fetch_ms))
 
     return clusters
 
@@ -254,19 +258,44 @@ async def main() -> None:
     # 2) Live Polymarket non-negRisk clusters (uses SHA-256 disk LLM cache!)
     live_raw = await fetch_non_negrisk_live_clusters(max_events=8)
     print(f"Fetched {len(live_raw)} live non-negRisk Polymarket clusters.")
+    latency_records: List[Dict[str, float]] = []
 
-    for cid, title, markets in live_raw:
+    for cid, title, markets, clob_fetch_ms in live_raw:
+        t_disc = time.perf_counter()
         raw_edges = await discover_logical_relations(markets)
+        llm_discovery_ms = round((time.perf_counter() - t_disc) * 1000.0, 2)
+
+        t_guard = time.perf_counter()
         clean_edges, det_rej = filter_deterministic_edge_errors(markets, raw_edges)
+        guard_ms = (time.perf_counter() - t_guard) * 1000.0
+
+        t_ver = time.perf_counter()
         verification, verified_edges = await verify_resolution_rules_adversarially(
             markets, clean_edges + det_rej
         )
+        llm_verifier_ms = round((time.perf_counter() - t_ver) * 1000.0, 2)
+
+        t_solve = time.perf_counter()
         ok, final_edges, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
         opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
         auth = evaluate_authority(verification, opt, is_graph_consistent=ok)
         cert = build_proof_certificate(final_edges, verification, opt, auth)
+        z3_lp_gate_ms = round(guard_ms + (time.perf_counter() - t_solve) * 1000.0, 2)
 
-        # Append prospective forward snapshot
+        data_to_submit_ms = round(clob_fetch_ms + z3_lp_gate_ms, 2)
+        total_e2e_ms = round(clob_fetch_ms + llm_discovery_ms + llm_verifier_ms + z3_lp_gate_ms, 2)
+
+        lat = {
+            "clob_fetch_ms": clob_fetch_ms,
+            "llm_discovery_ms": llm_discovery_ms,
+            "llm_verifier_ms": llm_verifier_ms,
+            "z3_lp_gate_ms": z3_lp_gate_ms,
+            "data_to_submit_ms": data_to_submit_ms,
+            "total_e2e_ms": total_e2e_ms,
+        }
+        latency_records.append(lat)
+
+        # Append prospective forward snapshot with latency breakdown
         snap = {
             "snapshot_at": datetime.now(timezone.utc).isoformat(),
             "cluster_id": cid,
@@ -280,14 +309,15 @@ async def main() -> None:
             "t_star": opt.guaranteed_min_profit,
             "decision": auth.decision,
             "certificate_hash": cert.certificate_hash,
+            "latency_ms": lat,
         }
         snap["snapshot_sha256"] = hashlib.sha256(json.dumps(snap, sort_keys=True).encode()).hexdigest()[:16]
         with FORWARD_LOG.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(snap) + "\n")
 
         print(
-            f"  [LIVE] {title[:48]:48s} | mkts={len(markets)} | blocked={len(det_rej)} "
-            f"| ver={verification.ambiguity:10s} | t*=${opt.guaranteed_min_profit:.2f} -> {auth.decision}"
+            f"  [LIVE] {title[:40]:40s} | hot={data_to_submit_ms:6.1f}ms (z3+lp={z3_lp_gate_ms:5.1f}ms) "
+            f"| ver={verification.ambiguity:9s} | t*=${opt.guaranteed_min_profit:.2f} -> {auth.decision}"
         )
 
         bundles.append({
@@ -301,7 +331,6 @@ async def main() -> None:
             "full_true_profit": opt.guaranteed_min_profit if verification.ambiguity != "INCOMPATIBLE" else 0.0,
         })
 
-        # Export pairwise entries for human ground-truth gold-set labeling
         for i in range(len(markets)):
             for j in range(i + 1, len(markets)):
                 if len(gold_pairs) >= 25:
@@ -319,6 +348,22 @@ async def main() -> None:
 
     if not GOLD_TEMPLATE.exists():
         GOLD_TEMPLATE.write_text(json.dumps(gold_pairs, indent=2), encoding="utf-8")
+
+    # Compute latency summary
+    def _avg(key: str) -> float:
+        return round(sum(r[key] for r in latency_records) / len(latency_records), 2) if latency_records else 0.0
+
+    def _max(key: str) -> float:
+        return round(max(r[key] for r in latency_records), 2) if latency_records else 0.0
+
+    latency_summary = {
+        "avg_clob_fetch_ms": _avg("clob_fetch_ms"),
+        "avg_z3_lp_gate_ms": _avg("z3_lp_gate_ms"),
+        "max_z3_lp_gate_ms": _max("z3_lp_gate_ms"),
+        "avg_data_to_submit_ms": _avg("data_to_submit_ms"),
+        "avg_llm_cached_or_cold_ms": round(_avg("llm_discovery_ms") + _avg("llm_verifier_ms"), 2),
+        "avg_total_e2e_ms": _avg("total_e2e_ms"),
+    }
 
     # 3) Run the 4 clean ablation configs
     variants = [
@@ -353,6 +398,7 @@ async def main() -> None:
             "curated_stress_clusters": len(curated),
             "gold_set_pairs_exported": len(gold_pairs),
         },
+        "latency_summary_ms": latency_summary,
         "summary": summary_rows,
         "details": details_map,
     }
@@ -363,7 +409,9 @@ async def main() -> None:
         "",
         f"- **Generated At (UTC)**: `{run_ts}`",
         f"- **Benchmark Set**: `{len(bundles)}` clusters (`{len(live_raw)}` real live non-`negRisk` Polymarket clusters + `{len(curated)}` curated stress scenarios)",
-        f"- **Gold-Set Template Exported**: `{len(gold_pairs)}` real market pairs in `backend/evidence/gold_set_template.json` for human ground-truth labeling",
+        f"- **Hot-Path Latency (Data Arrival -> Order Submission)**: avg **`{latency_summary['avg_data_to_submit_ms']:.1f} ms`** "
+        f"(CLOB L2 fetch `{latency_summary['avg_clob_fetch_ms']:.1f} ms` + Z3/LP/Gate **`{latency_summary['avg_z3_lp_gate_ms']:.1f} ms`**, max `{latency_summary['max_z3_lp_gate_ms']:.1f} ms`)",
+        f"- **Gold-Set Template Exported**: `{len(gold_pairs)}` real market pairs in `backend/evidence/gold_set_template.json`",
         "",
         "## 4-Variant Ablation Table",
         "",
@@ -377,7 +425,10 @@ async def main() -> None:
         )
     md.append("")
     ABLATION_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n" + "\n".join(md[6:]))
+    print(
+        f"\nHot-Path Latency Summary: avg data->submit = {latency_summary['avg_data_to_submit_ms']:.1f}ms "
+        f"(CLOB={latency_summary['avg_clob_fetch_ms']:.1f}ms, Z3+LP+Gate={latency_summary['avg_z3_lp_gate_ms']:.1f}ms)"
+    )
 
 
 if __name__ == "__main__":
