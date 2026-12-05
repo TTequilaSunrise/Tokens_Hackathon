@@ -88,11 +88,14 @@ async def _call_gemini_json(system_prompt: str, user_prompt: str, use_cache: boo
 
     last_exc: Exception | None = None
     async with httpx.AsyncClient(timeout=30.0) as client:
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 resp = await client.post(GEMINI_OPENAI_URL, headers=headers, json=payload)
-                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
-                    await asyncio.sleep(1.5 * (attempt + 1))
+                if resp.status_code == 429 and attempt < 3:
+                    await asyncio.sleep(5.0 * (attempt + 1))
+                    continue
+                if resp.status_code in (500, 502, 503, 504) and attempt < 3:
+                    await asyncio.sleep(2.0 * (attempt + 1))
                     continue
                 resp.raise_for_status()
                 data = resp.json()
@@ -105,8 +108,8 @@ async def _call_gemini_json(system_prompt: str, user_prompt: str, use_cache: boo
                 return parsed
             except Exception as exc:
                 last_exc = exc
-                if attempt < 2:
-                    await asyncio.sleep(1.5 * (attempt + 1))
+                if attempt < 3:
+                    await asyncio.sleep(3.0 * (attempt + 1))
                 else:
                     raise last_exc
     raise RuntimeError(f"Gemini request failed: {last_exc}")

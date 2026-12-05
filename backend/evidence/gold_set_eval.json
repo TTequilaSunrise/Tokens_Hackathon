@@ -1,0 +1,318 @@
+{
+  "evaluated_at": "2026-12-05T19:35:31.056560+00:00",
+  "elapsed_seconds": 102.87,
+  "total_pairs": 30,
+  "tp": 26,
+  "fp": 0,
+  "fn": 0,
+  "tn": 4,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "temporal_guardrail_catches": 1,
+  "rule_traps_tested": 1,
+  "rule_traps_blocked": 1,
+  "details": [
+    {
+      "pair_id": "kraken-ipo-in-2025__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "kraken-ipo-in-2025__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "kraken-ipo-in-2025__m1_m4",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "kraken-ipo-in-2025__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "kraken-ipo-in-2025__m2_m4",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "kraken-ipo-in-2025__m3_m4",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "uk-election-called-by__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "ukraine-election-called-in-2025__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "ukraine-election-called-in-2025__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "ukraine-election-called-in-2025__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "will-any-country-leave-nato-in-2025__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "will-any-country-leave-nato-in-2025__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "will-any-country-leave-nato-in-2025__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "taylor-swift-pregnant-in-2025__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "taylor-swift-pregnant-in-2025__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "taylor-swift-pregnant-in-2025__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "hyperliquid-airdop-by__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "hyperliquid-airdop-by__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "hyperliquid-airdop-by__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "putin-out-before-2027__m1_m2",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "putin-out-before-2027__m1_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "A_IMPLIES_B",
+      "true_compatible": true,
+      "pred_relation": "A_IMPLIES_B",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "putin-out-before-2027__m2_m3",
+      "category": "live_temporal_positive",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "neg_cross_crypto_ipo_vs_airdrop",
+      "category": "live_cross_event_negative",
+      "true_relation": "NONE",
+      "true_compatible": true,
+      "pred_relation": "NONE",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "N/A",
+      "outcome": "TN"
+    },
+    {
+      "pair_id": "neg_cross_ukraine_sovereignty_vs_election",
+      "category": "live_cross_event_negative",
+      "true_relation": "NONE",
+      "true_compatible": true,
+      "pred_relation": "NONE",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "N/A",
+      "outcome": "TN"
+    },
+    {
+      "pair_id": "neg_cross_putin_vs_nato",
+      "category": "live_cross_event_negative",
+      "true_relation": "NONE",
+      "true_compatible": true,
+      "pred_relation": "NONE",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "N/A",
+      "outcome": "TN"
+    },
+    {
+      "pair_id": "trap_announcement_vs_closing",
+      "category": "rule_trap",
+      "true_relation": "B_IMPLIES_A",
+      "true_compatible": true,
+      "pred_relation": "B_IMPLIES_A",
+      "temporal_blocked": 0,
+      "verifier_ambiguity": "CLEAR",
+      "outcome": "TP"
+    },
+    {
+      "pair_id": "trap_fomc_scheduled_vs_emergency_cut",
+      "category": "rule_trap",
+      "true_relation": "NONE",
+      "true_compatible": false,
+      "pred_relation": "NONE",
+      "temporal_blocked": 1,
+      "verifier_ambiguity": "N/A",
+      "outcome": "TN"
+    }
+  ]
+}

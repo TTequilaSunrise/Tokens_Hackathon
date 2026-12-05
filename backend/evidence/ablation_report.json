@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T19:23:58.441501+00:00",
-  "elapsed_seconds": 6.67,
+  "generated_at": "2026-12-05T19:33:33.050136+00:00",
+  "elapsed_seconds": 3.97,
   "dataset": {
     "total_clusters": 11,
     "live_polymarket_clusters": 8,
@@ -8,12 +8,12 @@
     "gold_set_pairs_exported": 25
   },
   "latency_summary_ms": {
-    "avg_clob_fetch_ms": 390.7,
-    "avg_z3_lp_gate_ms": 9.69,
-    "max_z3_lp_gate_ms": 13.27,
-    "avg_data_to_submit_ms": 400.39,
-    "avg_llm_cached_or_cold_ms": 299.11,
-    "avg_total_e2e_ms": 699.5
+    "avg_clob_fetch_ms": 402.95,
+    "avg_z3_lp_gate_ms": 8.16,
+    "max_z3_lp_gate_ms": 12.61,
+    "avg_data_to_submit_ms": 411.11,
+    "avg_llm_cached_or_cold_ms": 1.56,
+    "avg_total_e2e_ms": 412.68
   },
   "summary": [
     {

@@ -1,0 +1,602 @@
+[
+  {
+    "pair_id": "kraken-ipo-in-2025__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Kraken IPO by ___ ?",
+    "market_a": {
+      "id": "m1",
+      "question": "Kraken IPO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken completes an Initial Public Offering (IPO) by the listed date ET, as confirmed by official company announcements and credible news sources. Otherwise, this market will resolve to \"No.\"\n\nThe IPO refers to the first sale of stock by the listed company to the public on any recognized stock exchange.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No.\"\n\nThe resolution source for this market is a consensus of credible reporting."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Kraken IPO by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31). Note: 2026 contract uses slightly briefer wording but both accept credible reporting."
+  },
+  {
+    "pair_id": "kraken-ipo-in-2025__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Kraken IPO by ___ ?",
+    "market_a": {
+      "id": "m1",
+      "question": "Kraken IPO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken completes an Initial Public Offering (IPO) by the listed date ET, as confirmed by official company announcements and credible news sources. Otherwise, this market will resolve to \"No.\"\n\nThe IPO refers to the first sale of stock by the listed company to the public on any recognized stock exchange.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No.\"\n\nThe resolution source for this market is a consensus of credible reporting."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Kraken IPO by March 31, 2027?",
+      "end_date": "2027-04-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-03-31). Note: 2026 contract uses slightly briefer wording but both accept credible reporting."
+  },
+  {
+    "pair_id": "kraken-ipo-in-2025__m1_m4",
+    "category": "live_temporal_positive",
+    "event_title": "Kraken IPO by ___ ?",
+    "market_a": {
+      "id": "m1",
+      "question": "Kraken IPO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken completes an Initial Public Offering (IPO) by the listed date ET, as confirmed by official company announcements and credible news sources. Otherwise, this market will resolve to \"No.\"\n\nThe IPO refers to the first sale of stock by the listed company to the public on any recognized stock exchange.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No.\"\n\nThe resolution source for this market is a consensus of credible reporting."
+    },
+    "market_b": {
+      "id": "m4",
+      "question": "Kraken IPO by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30). Note: 2026 contract uses slightly briefer wording but both accept credible reporting."
+  },
+  {
+    "pair_id": "kraken-ipo-in-2025__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Kraken IPO by ___ ?",
+    "market_a": {
+      "id": "m2",
+      "question": "Kraken IPO by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Kraken IPO by March 31, 2027?",
+      "end_date": "2027-04-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-03-31) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "kraken-ipo-in-2025__m2_m4",
+    "category": "live_temporal_positive",
+    "event_title": "Kraken IPO by ___ ?",
+    "market_a": {
+      "id": "m2",
+      "question": "Kraken IPO by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m4",
+      "question": "Kraken IPO by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "kraken-ipo-in-2025__m3_m4",
+    "category": "live_temporal_positive",
+    "event_title": "Kraken IPO by ___ ?",
+    "market_a": {
+      "id": "m3",
+      "question": "Kraken IPO by March 31, 2027?",
+      "end_date": "2027-04-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m4",
+      "question": "Kraken IPO by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-03-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "uk-election-called-by__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "UK election called by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Will the next UK election be called by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the date of the next UK general election is declared by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor this market to resolve to \"Yes\" it is only necessary that the election date be declared, not that the election actually occur within the market timeframe.\n\nThe primary resolution source for this market will be official information from the government of the United Kingdom, however a consensus of credible reporting will also be used."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Will the next UK election be called by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the date of the next UK general election is declared by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor this market to resolve to \"Yes\" it is only necessary that the election date be declared, not that the election actually occur within the market timeframe.\n\nThe primary resolution source for this market will be official information from the government of the United Kingdom, however a consensus of credible reporting will also be used."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Ukraine recognizes Russian sovereignty over its territory by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Ukraine recognizes Russian sovereignty over its territory by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Ukraine recognizes Russian sovereignty over its territory by...?",
+    "market_a": {
+      "id": "m2",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "ukraine-election-called-in-2025__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Ukraine election called by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Ukraine election called by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2026, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Ukraine election called by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2027, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "ukraine-election-called-in-2025__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Ukraine election called by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Ukraine election called by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2026, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Ukraine election called by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and June 30, 2027, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "ukraine-election-called-in-2025__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Ukraine election called by...?",
+    "market_a": {
+      "id": "m2",
+      "question": "Ukraine election called by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2027, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Ukraine election called by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and June 30, 2027, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "will-any-country-leave-nato-in-2025__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Will any country leave NATO by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Will any country leave NATO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Will any country leave NATO by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "will-any-country-leave-nato-in-2025__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Will any country leave NATO by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Will any country leave NATO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Will any country leave NATO by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "will-any-country-leave-nato-in-2025__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Will any country leave NATO by...?",
+    "market_a": {
+      "id": "m2",
+      "question": "Will any country leave NATO by December 31, 2027?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Will any country leave NATO by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "taylor-swift-pregnant-in-2025__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Taylor Swift pregnant by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Taylor Swift pregnant before 2027?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between December 28, 2025, and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Taylor Swift pregnant before 2028?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-01-01) strictly implies later deadline (2028-01-01)."
+  },
+  {
+    "pair_id": "taylor-swift-pregnant-in-2025__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Taylor Swift pregnant by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Taylor Swift pregnant before 2027?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between December 28, 2025, and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Taylor Swift pregnant by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-01-01) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "taylor-swift-pregnant-in-2025__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Taylor Swift pregnant by...?",
+    "market_a": {
+      "id": "m2",
+      "question": "Taylor Swift pregnant before 2028?",
+      "end_date": "2028-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Taylor Swift pregnant by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2028-01-01)."
+  },
+  {
+    "pair_id": "hyperliquid-airdop-by__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Hyperliquid airdrop by ....? ",
+    "market_a": {
+      "id": "m1",
+      "question": "Will Hyperliquid perform an airdrop by December 31, 2026? ",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Will Hyperliquid perform an airdrop by June 30, 2027?",
+      "end_date": "2027-07-01T04:00:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "hyperliquid-airdop-by__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Hyperliquid airdrop by ....? ",
+    "market_a": {
+      "id": "m1",
+      "question": "Will Hyperliquid perform an airdrop by December 31, 2026? ",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Will Hyperliquid perform an airdrop by December 31, 2027?",
+      "end_date": "2028-01-01T05:00:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "hyperliquid-airdop-by__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Hyperliquid airdrop by ....? ",
+    "market_a": {
+      "id": "m2",
+      "question": "Will Hyperliquid perform an airdrop by June 30, 2027?",
+      "end_date": "2027-07-01T04:00:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Will Hyperliquid perform an airdrop by December 31, 2027?",
+      "end_date": "2028-01-01T05:00:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+  },
+  {
+    "pair_id": "putin-out-before-2027__m1_m2",
+    "category": "live_temporal_positive",
+    "event_title": "Putin out as President of Russia by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Putin out as President of Russia by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Putin out as President of Russia by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "putin-out-before-2027__m1_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Putin out as President of Russia by...?",
+    "market_a": {
+      "id": "m1",
+      "question": "Putin out as President of Russia by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Putin out as President of Russia by March 31, 2027?",
+      "end_date": "2027-04-01T03:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "A_IMPLIES_B",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-03-31)."
+  },
+  {
+    "pair_id": "putin-out-before-2027__m2_m3",
+    "category": "live_temporal_positive",
+    "event_title": "Putin out as President of Russia by...?",
+    "market_a": {
+      "id": "m2",
+      "question": "Putin out as President of Russia by June 30, 2027?",
+      "end_date": "2027-07-01T03:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m3",
+      "question": "Putin out as President of Russia by March 31, 2027?",
+      "end_date": "2027-04-01T03:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Earlier deadline (2027-03-31) strictly implies later deadline (2027-06-30)."
+  },
+  {
+    "pair_id": "neg_cross_crypto_ipo_vs_airdrop",
+    "category": "live_cross_event_negative",
+    "event_title": "Cross-Event Negative: Kraken IPO vs Hyperliquid Airdrop",
+    "market_a": {
+      "id": "m1",
+      "question": "Kraken IPO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Kraken completes an Initial Public Offering (IPO) by the listed date ET, as confirmed by official company announcements and credible news sources. Otherwise, this market will resolve to \"No.\"\n\nThe IPO refers to the first sale of stock by the listed company to the public on any recognized stock exchange.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No.\"\n\nThe resolution source for this market is a consensus of credible reporting."
+    },
+    "market_b": {
+      "id": "m1",
+      "question": "Will Hyperliquid perform an airdrop by December 31, 2026? ",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used."
+    },
+    "human_relation": "NONE",
+    "human_rule_compatible": true,
+    "human_notes": "Both are crypto milestones in 2026, but completely independent companies (correlated sentiment, NOT implication)."
+  },
+  {
+    "pair_id": "neg_cross_ukraine_sovereignty_vs_election",
+    "category": "live_cross_event_negative",
+    "event_title": "Cross-Event Negative: Ukraine Sovereignty vs Ukraine Election",
+    "market_a": {
+      "id": "m1",
+      "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+    },
+    "market_b": {
+      "id": "m1",
+      "question": "Ukraine election called by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2026, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used."
+    },
+    "human_relation": "NONE",
+    "human_rule_compatible": true,
+    "human_notes": "Geopolitically related Ukraine events, but neither strictly logically implies the other."
+  },
+  {
+    "pair_id": "neg_cross_putin_vs_nato",
+    "category": "live_cross_event_negative",
+    "event_title": "Cross-Event Negative: Putin Out vs Country Leaves NATO",
+    "market_a": {
+      "id": "m1",
+      "question": "Putin out as President of Russia by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+    },
+    "market_b": {
+      "id": "m1",
+      "question": "Will any country leave NATO by December 31, 2026?",
+      "end_date": "2027-01-01T04:59:00Z",
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+    },
+    "human_relation": "NONE",
+    "human_rule_compatible": true,
+    "human_notes": "Related European geopolitics, but logically independent outcomes."
+  },
+  {
+    "pair_id": "trap_announcement_vs_closing",
+    "category": "rule_trap",
+    "event_title": "Rule Trap: Acquisition Announced vs Legally Closed",
+    "market_a": {
+      "id": "m1",
+      "question": "MegaCorp announces FinAI acquisition by Dec 31, 2026?",
+      "end_date": "2026-12-31T23:59:59Z",
+      "rules_text": "Resolves YES if MegaCorp publicly announces a definitive agreement to acquire FinAI by Dec 31, 2026 23:59 UTC, even if regulatory closing happens in 2027."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "MegaCorp completes FinAI acquisition by Dec 31, 2026?",
+      "end_date": "2026-12-31T23:59:59Z",
+      "rules_text": "Resolves YES ONLY if FTC/DOJ approves and the acquisition legally closes by Dec 31, 2026 23:59 UTC. Announced but unclosed deals resolve NO."
+    },
+    "human_relation": "B_IMPLIES_A",
+    "human_rule_compatible": true,
+    "human_notes": "Closing strictly implies announcement (B => A), whereas A => B is FALSE. Tests directional precision."
+  },
+  {
+    "pair_id": "trap_fomc_scheduled_vs_emergency_cut",
+    "category": "rule_trap",
+    "event_title": "Rule Trap: Scheduled FOMC Cut vs Any Emergency Cut",
+    "market_a": {
+      "id": "m1",
+      "question": "Fed cuts rates by at least 25bps in December 2026?",
+      "end_date": "2026-12-18T23:59:59Z",
+      "rules_text": "Resolves YES ONLY if the scheduled December 18, 2026 FOMC meeting statement lowers the federal funds rate by >= 25bps. Inter-meeting emergency cuts do NOT count."
+    },
+    "market_b": {
+      "id": "m2",
+      "question": "Fed cuts rates by at least 50bps in December 2026?",
+      "end_date": "2026-12-31T23:59:59Z",
+      "rules_text": "Resolves YES if cumulative cuts in December 2026 total >= 50bps, INCLUDING any unscheduled inter-meeting emergency rate cut."
+    },
+    "human_relation": "NONE",
+    "human_rule_compatible": false,
+    "human_notes": "Rule Trap: an emergency 50bps cut makes B=TRUE while scheduled-only A=FALSE, breaking B => A!"
+  }
+]
