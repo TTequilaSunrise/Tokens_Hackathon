@@ -136,3 +136,101 @@ async def fetch_live_event_clusters(
                 clusters.append((cluster_id, ev.get("title") or cluster_id, markets))
 
     return clusters
+
+
+async def fetch_cross_event_semantic_clusters() -> List[Tuple[str, str, List[MarketInfo]]]:
+    """
+    Retrieves live cross-event semantic clusters by linking contracts across distinct
+    Polymarket event pages (e.g., 2028 Presidential Winner x 2028 Winning Party)
+    for non-temporal IMPLIES + MUTUALLY_EXCLUSIVE discovery.
+    """
+    clusters: List[Tuple[str, str, List[MarketInfo]]] = []
+    async with httpx.AsyncClient(headers=HEADERS, timeout=12.0) as client:
+        events = []
+        for offset in (0, 50, 100, 150):
+            resp = await client.get(
+                GAMMA_EVENTS_URL,
+                params={"active": "true", "closed": "false", "limit": 50, "offset": offset},
+            )
+            if resp.status_code == 200:
+                events.extend(resp.json())
+
+        def find_market(ev_substr: str, q_substr: str):
+            for ev in events:
+                if ev_substr.lower() in (ev.get("title") or "").lower():
+                    for m in ev.get("markets", []):
+                        if (
+                            not m.get("closed", False)
+                            and m.get("enableOrderBook")
+                            and m.get("clobTokenIds")
+                            and q_substr.lower() in (m.get("question") or "").lower()
+                        ):
+                            return ev, m
+            return None, None
+
+        async def enrich(mid: str, ev: dict, m: dict) -> MarketInfo | None:
+            try:
+                tids = json.loads(m["clobTokenIds"])
+                if len(tids) < 2:
+                    return None
+                yr = await client.get(CLOB_BOOK_URL, params={"token_id": tids[0]})
+                nr = await client.get(CLOB_BOOK_URL, params={"token_id": tids[1]})
+                if yr.status_code != 200 or nr.status_code != 200:
+                    return None
+                y_lvls, y_best, y_depth = _parse_ask_levels(yr.json(), max_levels=10)
+                n_lvls, n_best, n_depth = _parse_ask_levels(nr.json(), max_levels=10)
+                fees_enabled = m.get("feesEnabled")
+                fee_sched = m.get("feeSchedule") or {}
+                if fees_enabled is False:
+                    m_fee_rate, m_fee_exp = 0.0, 1.0
+                elif isinstance(fee_sched, dict) and fee_sched.get("rate") is not None:
+                    m_fee_rate = float(fee_sched.get("rate", 0.0))
+                    m_fee_exp = float(fee_sched.get("exponent", 1.0))
+                else:
+                    m_fee_rate, m_fee_exp = (0.05 if fees_enabled else 0.0), 1.0
+
+                return MarketInfo(
+                    id=mid,
+                    question=m.get("question") or mid,
+                    yes_ask=y_best,
+                    no_ask=n_best,
+                    yes_liquidity=y_depth,
+                    no_liquidity=n_depth,
+                    yes_asks=y_lvls,
+                    no_asks=n_lvls,
+                    resolution_source=m.get("resolutionSource") or ev.get("resolutionSource") or "Polymarket UMA Oracle",
+                    end_date=m.get("endDate") or ev.get("endDate") or "",
+                    rules_text=(m.get("description") or ev.get("description") or "").strip(),
+                    slug=m.get("slug") or "",
+                    neg_risk=False,
+                    fees_enabled=bool(fees_enabled) if fees_enabled is not None else None,
+                    fee_rate=m_fee_rate,
+                    fee_exponent=m_fee_exp,
+                )
+            except Exception:
+                return None
+
+        # Cross-Event Cluster: 2028 Presidential Candidate Winner x Winning Party
+        targets = [
+            find_market("Presidential Election Winner 2028", "Gavin Newsom"),
+            find_market("Which party wins 2028", "Democrats"),
+            find_market("Presidential Election Winner 2028", "JD Vance"),
+            find_market("Which party wins 2028", "Republicans"),
+        ]
+        mkts: List[MarketInfo] = []
+        for idx, (ev, m) in enumerate(targets, 1):
+            if ev and m:
+                enriched = await enrich(f"m{idx}", ev, m)
+                if enriched:
+                    mkts.append(enriched)
+        if len(mkts) >= 2:
+            clusters.append(
+                (
+                    "cross_event_2028_candidate_party",
+                    "Cross-Event: 2028 US Presidential Candidate × Party",
+                    mkts,
+                )
+            )
+
+    return clusters
+

@@ -12,7 +12,7 @@ from .agents import discover_logical_relations, verify_resolution_rules_adversar
 from .curated_scenarios import build_curated_scenarios
 from .logic_graph import build_logic_graph_and_states, filter_deterministic_edge_errors
 from .optimizer import polymarket_taker_fee_per_share, solve_arbitrage_lp
-from .polymarket import fetch_live_event_clusters
+from .polymarket import fetch_cross_event_semantic_clusters, fetch_live_event_clusters
 from .risk_engine import PaperTradingLedger, build_proof_certificate, evaluate_authority
 from .schemas import (
     CalculatorRequest,
@@ -72,7 +72,9 @@ async def scan_live_polymarket(
     Full live pipeline: Polymarket Gamma (full rules + feeSchedule) + CLOB (exact levels)
     -> Gemini Discovery -> Gemini Adversarial Verifier -> Z3 -> SciPy Per-Level LP -> Authority Gate.
     """
-    raw_clusters = await fetch_live_event_clusters(max_events=max_events, max_markets_per_event=4)
+    cross_clusters = await fetch_cross_event_semantic_clusters()
+    same_event_clusters = await fetch_live_event_clusters(max_events=max_events, max_markets_per_event=4)
+    raw_clusters = cross_clusters + same_event_clusters
     results: List[OpportunityCluster] = []
 
     for cluster_id, title, markets in raw_clusters:
