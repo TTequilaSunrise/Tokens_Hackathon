@@ -1,8 +1,8 @@
 # LogicArb Controlled Ablation & Prospective Forward Evidence
 
-- **Generated At (UTC)**: `2026-12-05T20:48:33.757364+00:00`
+- **Generated At (UTC)**: `2026-12-05T21:33:50.618200+00:00`
 - **Benchmark Set**: `11` clusters (`8` real live non-`negRisk` Polymarket clusters + `3` curated stress scenarios)
-- **Hot-Path Latency (Data Arrival -> Order Submission)**: avg **`400.4 ms`** (CLOB L2 fetch `392.4 ms` + Z3/LP/Gate **`8.0 ms`**, max `12.4 ms`)
+- **Hot-Path Latency (Data Arrival -> Order Submission)**: avg **`413.4 ms`** (CLOB L2 fetch `405.4 ms` + Z3/LP/Gate **`8.0 ms`**, max `14.5 ms`)
 - **Gold-Set Template Exported**: `25` real market pairs in `backend/evidence/gold_set_template.json`
 
 ## 4-Variant Ablation Table
