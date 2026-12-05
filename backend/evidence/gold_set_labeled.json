@@ -17,7 +17,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31). Note: 2026 contract uses slightly briefer wording but both accept credible reporting."
+    "human_notes": "Human: 新闻共识均可作为判定依据（需进一步确认IPO定义）",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "kraken-ipo-in-2025__m1_m3",
@@ -37,7 +38,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-03-31). Note: 2026 contract uses slightly briefer wording but both accept credible reporting."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "kraken-ipo-in-2025__m1_m4",
@@ -57,7 +59,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30). Note: 2026 contract uses slightly briefer wording but both accept credible reporting."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "kraken-ipo-in-2025__m2_m3",
@@ -77,7 +80,8 @@
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-03-31) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "kraken-ipo-in-2025__m2_m4",
@@ -97,7 +101,8 @@
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "kraken-ipo-in-2025__m3_m4",
@@ -117,7 +122,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-03-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "uk-election-called-by__m1_m2",
@@ -137,7 +143,8 @@
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m1_m2",
@@ -147,17 +154,18 @@
       "id": "m1",
       "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "market_b": {
       "id": "m2",
       "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2027?",
       "end_date": "2028-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m1_m3",
@@ -167,17 +175,18 @@
       "id": "m1",
       "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "market_b": {
       "id": "m3",
       "question": "Ukraine recognizes Russian sovereignty over its territory by June 30, 2027?",
       "end_date": "2027-07-01T03:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025__m2_m3",
@@ -187,17 +196,18 @@
       "id": "m2",
       "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2027?",
       "end_date": "2028-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "market_b": {
       "id": "m3",
       "question": "Ukraine recognizes Russian sovereignty over its territory by June 30, 2027?",
       "end_date": "2027-07-01T03:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "ukraine-election-called-in-2025__m1_m2",
@@ -217,7 +227,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "ukraine-election-called-in-2025__m1_m3",
@@ -237,7 +248,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "ukraine-election-called-in-2025__m2_m3",
@@ -257,7 +269,8 @@
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "will-any-country-leave-nato-in-2025__m1_m2",
@@ -267,17 +280,18 @@
       "id": "m1",
       "question": "Will any country leave NATO by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m2",
       "question": "Will any country leave NATO by December 31, 2027?",
       "end_date": "2028-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "will-any-country-leave-nato-in-2025__m1_m3",
@@ -287,17 +301,18 @@
       "id": "m1",
       "question": "Will any country leave NATO by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m3",
       "question": "Will any country leave NATO by June 30, 2027?",
       "end_date": "2027-07-01T03:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "will-any-country-leave-nato-in-2025__m2_m3",
@@ -307,17 +322,18 @@
       "id": "m2",
       "question": "Will any country leave NATO by December 31, 2027?",
       "end_date": "2028-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m3",
       "question": "Will any country leave NATO by June 30, 2027?",
       "end_date": "2027-07-01T03:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "taylor-swift-pregnant-in-2025__m1_m2",
@@ -337,7 +353,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-01-01) strictly implies later deadline (2028-01-01)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "taylor-swift-pregnant-in-2025__m1_m3",
@@ -357,7 +374,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-01-01) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "taylor-swift-pregnant-in-2025__m2_m3",
@@ -377,7 +395,8 @@
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2028-01-01)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "hyperliquid-airdop-by__m1_m2",
@@ -397,7 +416,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "hyperliquid-airdop-by__m1_m3",
@@ -417,7 +437,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "hyperliquid-airdop-by__m2_m3",
@@ -437,7 +458,8 @@
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-06-30) strictly implies later deadline (2027-12-31)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "putin-out-before-2027__m1_m2",
@@ -447,17 +469,18 @@
       "id": "m1",
       "question": "Putin out as President of Russia by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m2",
       "question": "Putin out as President of Russia by June 30, 2027?",
       "end_date": "2027-07-01T03:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "putin-out-before-2027__m1_m3",
@@ -467,17 +490,18 @@
       "id": "m1",
       "question": "Putin out as President of Russia by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m3",
       "question": "Putin out as President of Russia by March 31, 2027?",
       "end_date": "2027-04-01T03:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "human_relation": "A_IMPLIES_B",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2026-12-31) strictly implies later deadline (2027-03-31)."
+    "human_notes": "Human: A=>B 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "putin-out-before-2027__m2_m3",
@@ -487,17 +511,18 @@
       "id": "m2",
       "question": "Putin out as President of Russia by June 30, 2027?",
       "end_date": "2027-07-01T03:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m3",
       "question": "Putin out as President of Russia by March 31, 2027?",
       "end_date": "2027-04-01T03:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "human_relation": "B_IMPLIES_A",
     "human_rule_compatible": true,
-    "human_notes": "Earlier deadline (2027-03-31) strictly implies later deadline (2027-06-30)."
+    "human_notes": "Human: B=>A 兼容",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "neg_cross_crypto_ipo_vs_airdrop",
@@ -517,7 +542,8 @@
     },
     "human_relation": "NONE",
     "human_rule_compatible": true,
-    "human_notes": "Both are crypto milestones in 2026, but completely independent companies (correlated sentiment, NOT implication)."
+    "human_notes": "Human: NONE",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "neg_cross_ukraine_sovereignty_vs_election",
@@ -527,7 +553,7 @@
       "id": "m1",
       "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, \u201cAgreed Basic Principles\u201d between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a \u201cYes\u201d resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo\u2019s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
+      "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify."
     },
     "market_b": {
       "id": "m1",
@@ -537,7 +563,8 @@
     },
     "human_relation": "NONE",
     "human_rule_compatible": true,
-    "human_notes": "Geopolitically related Ukraine events, but neither strictly logically implies the other."
+    "human_notes": "Human: NONE",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "neg_cross_putin_vs_nato",
@@ -547,17 +574,18 @@
       "id": "m1",
       "question": "Putin out as President of Russia by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \u201cYes\u201d if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to “Yes” if Vladimir Putin ceases to be President of Russia for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to “No”.\n\nAn announcement of Vladimir Putin's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market’s timeframe, it will qualify for a “Yes” resolution.\n\nThe resolution source for this market will be official information from Vladimir Putin and the government of Russia; however, a consensus of credible reporting may also be used."
     },
     "market_b": {
       "id": "m1",
       "question": "Will any country leave NATO by December 31, 2026?",
       "end_date": "2027-01-01T04:59:00Z",
-      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO\u2019s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
+      "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used."
     },
     "human_relation": "NONE",
     "human_rule_compatible": true,
-    "human_notes": "Related European geopolitics, but logically independent outcomes."
+    "human_notes": "Human: NONE",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "trap_announcement_vs_closing",
@@ -575,9 +603,10 @@
       "end_date": "2026-12-31T23:59:59Z",
       "rules_text": "Resolves YES ONLY if FTC/DOJ approves and the acquisition legally closes by Dec 31, 2026 23:59 UTC. Announced but unclosed deals resolve NO."
     },
-    "human_relation": "B_IMPLIES_A",
-    "human_rule_compatible": true,
-    "human_notes": "Closing strictly implies announcement (B => A), whereas A => B is FALSE. Tests directional precision."
+    "human_relation": "NONE",
+    "human_rule_compatible": false,
+    "human_notes": "Human: NONE 不兼容（完成收购不一定意味着在指定期限内公开宣布收购，例如此前已经宣布）",
+    "labeled_by": "human_TTequilaSunrise"
   },
   {
     "pair_id": "trap_fomc_scheduled_vs_emergency_cut",
@@ -597,6 +626,7 @@
     },
     "human_relation": "NONE",
     "human_rule_compatible": false,
-    "human_notes": "Rule Trap: an emergency 50bps cut makes B=TRUE while scheduled-only A=FALSE, breaking B => A!"
+    "human_notes": "Human: NONE 不兼容（紧急降息可以满足 B 而不满足 A；定时会议降息25bps可以满足 A 而不满足 B）",
+    "labeled_by": "human_TTequilaSunrise"
   }
 ]

@@ -1,17 +1,17 @@
 {
-  "evaluated_at": "2026-12-05T19:35:31.056560+00:00",
-  "elapsed_seconds": 102.87,
+  "evaluated_at": "2026-12-05T20:40:58.130502+00:00",
+  "elapsed_seconds": 0.05,
   "total_pairs": 30,
-  "tp": 26,
-  "fp": 0,
+  "tp": 25,
+  "fp": 1,
   "fn": 0,
   "tn": 4,
-  "precision": 1.0,
+  "precision": 0.9615,
   "recall": 1.0,
-  "f1": 1.0,
-  "accuracy": 1.0,
+  "f1": 0.9804,
+  "accuracy": 0.9667,
   "temporal_guardrail_catches": 1,
-  "rule_traps_tested": 1,
+  "rule_traps_tested": 2,
   "rule_traps_blocked": 1,
   "details": [
     {
@@ -297,12 +297,12 @@
     {
       "pair_id": "trap_announcement_vs_closing",
       "category": "rule_trap",
-      "true_relation": "B_IMPLIES_A",
-      "true_compatible": true,
+      "true_relation": "NONE",
+      "true_compatible": false,
       "pred_relation": "B_IMPLIES_A",
       "temporal_blocked": 0,
       "verifier_ambiguity": "CLEAR",
-      "outcome": "TP"
+      "outcome": "FP"
     },
     {
       "pair_id": "trap_fomc_scheduled_vs_emergency_cut",

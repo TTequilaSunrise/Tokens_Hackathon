@@ -65,16 +65,16 @@ export function EvidenceView() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {/* Pre-Labeled Benchmark & Hot-Path Telemetry Summary */}
+      {/* Human-Labeled Gold Set & Hot-Path Telemetry Summary */}
       <div className="metrics-row">
         <div className="metric-box">
-          <div className="metric-label">Pre-Labeled Benchmark P (n={gold?.total_pairs ?? 30})</div>
+          <div className="metric-label">Human-Labeled Precision (n={gold?.total_pairs ?? 30})</div>
           <div className="metric-val mono positive">
             {gold ? `${(gold.precision * 100).toFixed(1)}%` : '—'}
           </div>
         </div>
         <div className="metric-box">
-          <div className="metric-label">Pre-Labeled Recall / F1</div>
+          <div className="metric-label">Human-Labeled Recall / F1</div>
           <div className="metric-val mono positive">
             {gold ? `${(gold.recall * 100).toFixed(1)}% / ${(gold.f1 * 100).toFixed(1)}%` : '—'}
           </div>

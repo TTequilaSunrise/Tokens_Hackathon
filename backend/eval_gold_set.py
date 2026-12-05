@@ -178,9 +178,13 @@ def _edge_to_pair_label(edges) -> str:
 
 async def evaluate() -> None:
     t0 = time.time()
-    gold = build_balanced_gold_set()
-    LABELED_PATH.write_text(json.dumps(gold, indent=2), encoding="utf-8")
-    print(f"Saved {len(gold)}-pair pre-labeled gold set to {LABELED_PATH}")
+    if LABELED_PATH.exists():
+        gold = json.loads(LABELED_PATH.read_text(encoding="utf-8"))
+        print(f"Loaded {len(gold)}-pair HUMAN-labeled gold set from {LABELED_PATH}")
+    else:
+        gold = build_balanced_gold_set()
+        LABELED_PATH.write_text(json.dumps(gold, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Saved {len(gold)}-pair pre-labeled gold set to {LABELED_PATH}")
     print("Evaluating LogicArb (Discovery + Temporal Guardrail + Per-Edge Verifier) on all 30 pairs...")
 
     tp = fp = fn = tn = 0
