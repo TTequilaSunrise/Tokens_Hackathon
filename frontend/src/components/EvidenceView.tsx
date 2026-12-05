@@ -65,28 +65,28 @@ export function EvidenceView() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {/* Gold-Set & Hot-Path Telemetry Summary */}
+      {/* Pre-Labeled Benchmark & Hot-Path Telemetry Summary */}
       <div className="metrics-row">
         <div className="metric-box">
-          <div className="metric-label">Gold-Set Precision (n={gold?.total_pairs ?? 30})</div>
+          <div className="metric-label">Pre-Labeled Benchmark P (n={gold?.total_pairs ?? 30})</div>
           <div className="metric-val mono positive">
             {gold ? `${(gold.precision * 100).toFixed(1)}%` : '—'}
           </div>
         </div>
         <div className="metric-box">
-          <div className="metric-label">Gold-Set Recall / F1</div>
+          <div className="metric-label">Pre-Labeled Recall / F1</div>
           <div className="metric-val mono positive">
             {gold ? `${(gold.recall * 100).toFixed(1)}% / ${(gold.f1 * 100).toFixed(1)}%` : '—'}
           </div>
         </div>
         <div className="metric-box">
-          <div className="metric-label">Z3 + LP + Gate Hot Path</div>
+          <div className="metric-label">Z3 + LP + Gate (Deterministic)</div>
           <div className="metric-val mono" style={{ color: '#38bdf8' }}>
             {ablation?.latency_summary_ms ? `${ablation.latency_summary_ms.avg_z3_lp_gate_ms.toFixed(1)} ms` : '—'}
           </div>
         </div>
         <div className="metric-box">
-          <div className="metric-label">Data → Submit E2E</div>
+          <div className="metric-label">Hot-Path (CLOB + LP, Cached LLM)</div>
           <div className="metric-val mono">
             {ablation?.latency_summary_ms ? `${ablation.latency_summary_ms.avg_data_to_submit_ms.toFixed(1)} ms` : '—'}
           </div>

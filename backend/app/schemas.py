@@ -36,6 +36,7 @@ class MarketInfo(BaseModel):
     rules_text: str = ""  # Full untruncated resolution rules for Adversarial Verifier
     slug: str = ""
     neg_risk: bool = False
+    fees_enabled: Optional[bool] = None
 
 
 class LogicEdge(BaseModel):

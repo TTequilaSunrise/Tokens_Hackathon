@@ -89,8 +89,8 @@ async def fetch_live_event_clusters(
                     no_resp = await client.get(CLOB_BOOK_URL, params={"token_id": token_ids[1]})
                     if yes_resp.status_code != 200 or no_resp.status_code != 200:
                         continue
-                    yes_levels, yes_best, yes_depth = _parse_ask_levels(yes_resp.json(), max_levels=3)
-                    no_levels, no_best, no_depth = _parse_ask_levels(no_resp.json(), max_levels=3)
+                    yes_levels, yes_best, yes_depth = _parse_ask_levels(yes_resp.json(), max_levels=10)
+                    no_levels, no_best, no_depth = _parse_ask_levels(no_resp.json(), max_levels=10)
                 except Exception:
                     continue
 
@@ -112,6 +112,7 @@ async def fetch_live_event_clusters(
                         rules_text=full_rules,
                         slug=m.get("slug") or "",
                         neg_risk=ev_neg_risk,
+                        fees_enabled=bool(m.get("feesEnabled")) if m.get("feesEnabled") is not None else None,
                     )
                 )
 
