@@ -49,7 +49,7 @@ export default function App() {
     setScanning(true);
     setErrorMsg(null);
     try {
-      const resp = await fetch('/api/scan-live?max_events=2&budget=100&fee_per_leg=0.01', {
+      const resp = await fetch('/api/scan-live?max_events=2&budget=100', {
         method: 'POST',
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);

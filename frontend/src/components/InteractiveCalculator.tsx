@@ -7,7 +7,7 @@ export function InteractiveCalculator() {
   const [aYes, setAYes] = useState(0.4);
   const [bNo, setBNo] = useState(0.45);
   const [depth, setDepth] = useState(200);
-  const [fee, setFee] = useState(0.01);
+  const [feeRate, setFeeRate] = useState(0.05);
   const [budget, setBudget] = useState(100);
   const [multiLeg, setMultiLeg] = useState(false);
   const [rulesA, setRulesA] = useState(
@@ -36,7 +36,7 @@ export function InteractiveCalculator() {
           market_b_liquidity: depth,
           relation: 'IMPLIES',
           source_is_b: true,
-          fee_per_leg: fee,
+          fee_rate: feeRate,
           budget,
           simulated_multi_leg_flag: multiLeg,
           rules_a: rulesA,
@@ -58,7 +58,7 @@ export function InteractiveCalculator() {
     }, 120);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aYes, bNo, depth, fee, budget, multiLeg]);
+  }, [aYes, bNo, depth, feeRate, budget, multiLeg]);
 
   const injectRuleTrap = () => {
     setRulesB(
@@ -70,7 +70,7 @@ export function InteractiveCalculator() {
     setAYes(0.4);
     setBNo(0.45);
     setDepth(200);
-    setFee(0.01);
+    setFeeRate(0.05);
     setBudget(100);
     setMultiLeg(false);
     setRulesA('Resolves YES ONLY if the scheduled Dec 18 FOMC meeting statement lowers the federal funds rate by >= 25bps.');
@@ -143,18 +143,34 @@ export function InteractiveCalculator() {
 
           <div className="control-group">
             <div className="control-header">
-              <span>Execution Fee / Leg</span>
-              <strong className="mono">{Math.round(fee * 100)}¢</strong>
+              <span>Polymarket Taker Fee Rate (rate × p(1−p))</span>
+              <strong className="mono">{(feeRate * 100).toFixed(0)}%</strong>
             </div>
             <input
               id="slider-fee"
               type="range"
               min="0"
               max="0.05"
-              step="0.005"
-              value={fee}
-              onChange={(e) => setFee(parseFloat(e.target.value))}
+              step="0.01"
+              value={feeRate}
+              onChange={(e) => setFeeRate(parseFloat(e.target.value))}
             />
+            <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
+              {[
+                { label: '0% Geopolitics', val: 0.0 },
+                { label: '1% Econ/Crypto', val: 0.01 },
+                { label: '5% Finance/Tech', val: 0.05 },
+              ].map((tier) => (
+                <button
+                  key={tier.label}
+                  className={`btn ${feeRate === tier.val ? 'btn-primary' : ''}`}
+                  onClick={() => setFeeRate(tier.val)}
+                  style={{ padding: '3px 7px', fontSize: 10.5, flex: 1, justifyContent: 'center' }}
+                >
+                  {tier.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="control-group">

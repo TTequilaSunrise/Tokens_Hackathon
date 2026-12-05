@@ -71,7 +71,7 @@ def format_cluster(c: dict) -> str:
     else:
         lock_str = ""
     lines.append(
-        f"   - Budget=${opt['budget']:.2f} | Fee=${opt['fee_per_leg']:.2f} | Cost=${opt['total_cost']:.2f} | "
+        f"   - Budget=${opt['budget']:.2f} | Fee=${opt['fee_rate']:.2f} | Cost=${opt['total_cost']:.2f} | "
         f"t*=${opt['guaranteed_min_profit']:.2f} ({opt['roi_pct']:.2f}% ROI){lock_str}{headline_str}"
     )
     if opt["legs"]:
@@ -114,7 +114,7 @@ async def main() -> None:
         log("LIVE SCAN: POST /api/scan-live?max_events=2 (Real Polymarket Full Rules + Live Gemini)")
         log("#" * 88)
         t_live = time.time()
-        r = await client.post("/api/scan-live", params={"max_events": 2, "budget": 100.0, "fee_per_leg": 0.01})
+        r = await client.post("/api/scan-live", params={"max_events": 2, "budget": 100.0, "fee_rate": 0.01})
         assert r.status_code == 200, f"Live scan failed: {r.text}"
         live_clusters = r.json()["opportunities"]
         log(f"[PASS] POST /api/scan-live completed in {time.time() - t_live:.2f}s:")
@@ -126,19 +126,19 @@ async def main() -> None:
         log("#" * 88)
         # 1) Profitable
         c1 = (await client.post("/api/calculator", json={
-            "market_a_yes_ask": 0.40, "market_b_no_ask": 0.45, "fee_per_leg": 0.01, "budget": 100.0
+            "market_a_yes_ask": 0.40, "market_b_no_ask": 0.45, "fee_rate": 0.01, "budget": 100.0
         })).json()
         log(f"[PASS] Profitable -> {c1['authority']['decision']} | fixed_unit=+${c1['optimization']['fixed_unit_spread_profit']:.2f} | LP t*=${c1['optimization']['guaranteed_min_profit']:.2f}")
 
         # 2) Efficient (no arb: fixed unit spread is negative, LP t* == 0.00!)
         c2 = (await client.post("/api/calculator", json={
-            "market_a_yes_ask": 0.62, "market_b_no_ask": 0.45, "fee_per_leg": 0.01, "budget": 100.0
+            "market_a_yes_ask": 0.62, "market_b_no_ask": 0.45, "fee_rate": 0.01, "budget": 100.0
         })).json()
         log(f"[PASS] Efficient  -> {c2['authority']['decision']} | fixed_unit=${c2['optimization']['fixed_unit_spread_profit']:.2f} | LP t*=${c2['optimization']['guaranteed_min_profit']:.2f}")
 
         # 3) Live Gemini Red-Team Trap -> edge deleted -> t* collapses to $0.00!
         c3 = (await client.post("/api/calculator", json={
-            "market_a_yes_ask": 0.40, "market_b_no_ask": 0.45, "fee_per_leg": 0.01, "budget": 100.0,
+            "market_a_yes_ask": 0.40, "market_b_no_ask": 0.45, "fee_rate": 0.01, "budget": 100.0,
             "rules_a": "Resolves YES ONLY if FOMC statement cuts rates on Dec 18.",
             "rules_b": "Resolves YES if an emergency inter-meeting cut OR Dec 18 FOMC cut totals >= 50bps anytime in December.",
             "run_llm_verifier": True,

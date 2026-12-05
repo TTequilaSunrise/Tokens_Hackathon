@@ -97,6 +97,19 @@ async def fetch_live_event_clusters(
                 short_id = f"m{idx + 1}"
                 # Keep COMPLETE resolution description without truncation!
                 full_rules = (m.get("description") or ev.get("description") or "").strip()
+                fees_enabled = m.get("feesEnabled")
+                fee_sched = m.get("feeSchedule") or {}
+                if fees_enabled is False:
+                    m_fee_rate = 0.0
+                    m_fee_exp = 1.0
+                elif isinstance(fee_sched, dict) and fee_sched.get("rate") is not None:
+                    m_fee_rate = float(fee_sched.get("rate", 0.0))
+                    m_fee_exp = float(fee_sched.get("exponent", 1.0))
+                else:
+                    # Conservative fallback if feeSchedule omitted on fee-enabled market
+                    m_fee_rate = 0.05 if fees_enabled else 0.0
+                    m_fee_exp = 1.0
+
                 markets.append(
                     MarketInfo(
                         id=short_id,
@@ -112,7 +125,9 @@ async def fetch_live_event_clusters(
                         rules_text=full_rules,
                         slug=m.get("slug") or "",
                         neg_risk=ev_neg_risk,
-                        fees_enabled=bool(m.get("feesEnabled")) if m.get("feesEnabled") is not None else None,
+                        fees_enabled=bool(fees_enabled) if fees_enabled is not None else None,
+                        fee_rate=m_fee_rate,
+                        fee_exponent=m_fee_exp,
                     )
                 )
 

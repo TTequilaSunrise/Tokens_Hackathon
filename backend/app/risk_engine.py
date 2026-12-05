@@ -118,7 +118,7 @@ def build_proof_certificate(
     assumptions = [
         f"Rule Ambiguity Status: {verification.ambiguity}",
         f"Checked Dimensions: {', '.join(verification.checked_dimensions)}",
-        f"Execution Fee Included: ${optimization.fee_per_leg:.2f}/share",
+        f"Polymarket Taker Fee Formula: rate={optimization.fee_rate:.2f} × p(1-p)",
         "Worst-case guarantee is conditional on verified resolution rules & simultaneous leg fills.",
     ]
     if optimization.capital_lock_days:

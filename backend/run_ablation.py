@@ -97,6 +97,16 @@ async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str
 
                 short_id = f"m{idx + 1}"
                 full_rules = (m.get("description") or ev.get("description") or "").strip()
+                fees_enabled = m.get("feesEnabled")
+                fee_sched = m.get("feeSchedule") or {}
+                if fees_enabled is False:
+                    m_fee_rate, m_fee_exp = 0.0, 1.0
+                elif isinstance(fee_sched, dict) and fee_sched.get("rate") is not None:
+                    m_fee_rate = float(fee_sched.get("rate", 0.0))
+                    m_fee_exp = float(fee_sched.get("exponent", 1.0))
+                else:
+                    m_fee_rate, m_fee_exp = (0.05 if fees_enabled else 0.0), 1.0
+
                 markets.append(
                     MarketInfo(
                         id=short_id,
@@ -112,6 +122,9 @@ async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str
                         rules_text=full_rules,
                         slug=m.get("slug") or "",
                         neg_risk=False,
+                        fees_enabled=bool(fees_enabled) if fees_enabled is not None else None,
+                        fee_rate=m_fee_rate,
+                        fee_exponent=m_fee_exp,
                     )
                 )
             clob_fetch_ms = round((time.perf_counter() - t_clob_start) * 1000.0, 2)
@@ -146,7 +159,6 @@ def _solve_pairwise_only(
     markets: List[MarketInfo],
     direct_edges: List[LogicEdge],
     budget: float,
-    fee: float,
 ) -> float:
     """
     Ablation baseline WITHOUT Z3 global graph / transitive closure:
@@ -163,7 +175,7 @@ def _solve_pairwise_only(
         ok, _, feas, infeas = build_logic_graph_and_states(pair_mkts, [e])
         if not ok:
             continue
-        opt = solve_arbitrage_lp(pair_mkts, feas, infeas, budget=budget, fee_per_leg=fee)
+        opt = solve_arbitrage_lp(pair_mkts, feas, infeas, budget=budget)
         if opt.guaranteed_min_profit > best_profit:
             best_profit = opt.guaranteed_min_profit
     return round(best_profit, 2)
@@ -182,17 +194,17 @@ def evaluate_variant_on_bundle(
 
     if variant == "1_full_system":
         ok, _, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
-        opt = solve_arbitrage_lp(markets, feas, infeas, budget=budget, fee_per_leg=0.01)
+        opt = solve_arbitrage_lp(markets, feas, infeas, budget=budget)
         auth = evaluate_authority(bundle["verification"], opt, is_graph_consistent=ok)
         reported = opt.guaranteed_min_profit
     elif variant == "2_wo_verifier":
         fake_ver = VerificationResult(passed=True, ambiguity="CLEAR", resolution_rules_compatible=True)
         ok, _, feas, infeas = build_logic_graph_and_states(markets, clean_edges)
-        opt = solve_arbitrage_lp(markets, feas, infeas, budget=budget, fee_per_leg=0.01)
+        opt = solve_arbitrage_lp(markets, feas, infeas, budget=budget)
         auth = evaluate_authority(fake_ver, opt, is_graph_consistent=ok)
         reported = opt.guaranteed_min_profit
     elif variant == "3_wo_z3_pairwise_only":
-        reported = _solve_pairwise_only(markets, verified_edges, budget=budget, fee=0.01)
+        reported = _solve_pairwise_only(markets, verified_edges, budget=budget)
         auth_dec = "REJECTED" if is_rule_trap else ("AUTO_EXECUTE" if reported >= 1.0 else "NO_TRADE")
         return {
             "cluster_id": bundle["cluster_id"],
@@ -207,7 +219,7 @@ def evaluate_variant_on_bundle(
     elif variant == "4_simplified_lp":
         ok, _, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
         simple_mkts = _simplify_markets_l0_uncapped(markets)
-        opt = solve_arbitrage_lp(simple_mkts, feas, infeas, budget=budget, fee_per_leg=0.0)
+        opt = solve_arbitrage_lp(simple_mkts, feas, infeas, budget=budget, fee_rate_override=0.0)
         auth = evaluate_authority(bundle["verification"], opt, is_graph_consistent=ok)
         reported = opt.guaranteed_min_profit
     else:
@@ -277,7 +289,7 @@ async def main() -> None:
 
         t_solve = time.perf_counter()
         ok, final_edges, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
-        opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
+        opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0)
         auth = evaluate_authority(verification, opt, is_graph_consistent=ok)
         cert = build_proof_certificate(final_edges, verification, opt, auth)
         z3_lp_gate_ms = round(guard_ms + (time.perf_counter() - t_solve) * 1000.0, 2)

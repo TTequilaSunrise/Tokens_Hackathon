@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .agents import discover_logical_relations, verify_resolution_rules_adversarially
 from .curated_scenarios import build_curated_scenarios
 from .logic_graph import build_logic_graph_and_states, filter_deterministic_edge_errors
-from .optimizer import solve_arbitrage_lp
+from .optimizer import polymarket_taker_fee_per_share, solve_arbitrage_lp
 from .polymarket import fetch_live_event_clusters
 from .risk_engine import PaperTradingLedger, build_proof_certificate, evaluate_authority
 from .schemas import (
@@ -67,12 +67,10 @@ async def get_opportunities() -> Dict[str, List[OpportunityCluster]]:
 async def scan_live_polymarket(
     max_events: int = 2,
     budget: float = 100.0,
-    fee_per_leg: float = 0.01,
 ) -> Dict[str, List[OpportunityCluster]]:
     """
-    Full live pipeline: Polymarket Gamma (full rules) + CLOB (exact levels)
+    Full live pipeline: Polymarket Gamma (full rules + feeSchedule) + CLOB (exact levels)
     -> Gemini Discovery -> Gemini Adversarial Verifier -> Z3 -> SciPy Per-Level LP -> Authority Gate.
-    If Verifier flags INCOMPATIBLE, rejected edges are removed before final LP solve.
     """
     raw_clusters = await fetch_live_event_clusters(max_events=max_events, max_markets_per_event=4)
     results: List[OpportunityCluster] = []
@@ -84,11 +82,10 @@ async def scan_live_polymarket(
             markets, clean_edges + det_rejected
         )
 
-        # Compute unverified headline profit if any edge was deleted by Verifier
         unverified_profit = None
         if any(e.rejected for e in verified_edges):
             _, _, u_feas, u_infeas = build_logic_graph_and_states(markets, clean_edges)
-            naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=budget, fee_per_leg=fee_per_leg)
+            naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=budget)
             if naive_opt.guaranteed_min_profit > 0:
                 unverified_profit = naive_opt.guaranteed_min_profit
 
@@ -98,7 +95,6 @@ async def scan_live_polymarket(
             feasible_states=feas,
             infeasible_states=infeas,
             budget=budget,
-            fee_per_leg=fee_per_leg,
             unverified_headline_profit=unverified_profit,
         )
 
@@ -131,7 +127,7 @@ async def scan_live_polymarket(
 
 @app.post("/api/calculator")
 async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
-    """Interactive stress-test sandbox returning BOTH fixed-unit spread (can be negative) and LP t* (>= 0)."""
+    """Interactive stress-test sandbox using official Polymarket taker fee formula."""
     mkt_a = MarketInfo(
         id="mkt_a",
         question=req.market_a_question,
@@ -142,6 +138,7 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
         yes_asks=[OrderbookLevel(price=req.market_a_yes_ask, size=req.market_a_liquidity)],
         no_asks=[OrderbookLevel(price=req.market_a_no_ask, size=req.market_a_liquidity)],
         rules_text=req.rules_a or "Standard FOMC / official resolution criteria.",
+        fee_rate=req.fee_rate,
     )
     mkt_b = MarketInfo(
         id="mkt_b",
@@ -153,6 +150,7 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
         yes_asks=[OrderbookLevel(price=req.market_b_yes_ask, size=req.market_b_liquidity)],
         no_asks=[OrderbookLevel(price=req.market_b_no_ask, size=req.market_b_liquidity)],
         rules_text=req.rules_b or "Standard FOMC / official resolution criteria.",
+        fee_rate=req.fee_rate,
     )
     markets = [mkt_a, mkt_b]
     src, dst = ("mkt_b", "mkt_a") if req.source_is_b else ("mkt_a", "mkt_b")
@@ -168,14 +166,22 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
     ]
 
     if req.relation == "IMPLIES":
-        unit_cost = (
-            (req.market_a_yes_ask + req.market_b_no_ask + 2 * req.fee_per_leg)
+        p1, p2 = (
+            (req.market_a_yes_ask, req.market_b_no_ask)
             if req.source_is_b
-            else (req.market_b_yes_ask + req.market_a_no_ask + 2 * req.fee_per_leg)
+            else (req.market_b_yes_ask, req.market_a_no_ask)
+        )
+        unit_cost = (
+            p1 + polymarket_taker_fee_per_share(p1, req.fee_rate)
+            + p2 + polymarket_taker_fee_per_share(p2, req.fee_rate)
         )
         fixed_unit_profit = round(1.0 - unit_cost, 4)
     elif req.relation == "MUTUALLY_EXCLUSIVE":
-        unit_cost = req.market_a_no_ask + req.market_b_no_ask + 2 * req.fee_per_leg
+        p1, p2 = req.market_a_no_ask, req.market_b_no_ask
+        unit_cost = (
+            p1 + polymarket_taker_fee_per_share(p1, req.fee_rate)
+            + p2 + polymarket_taker_fee_per_share(p2, req.fee_rate)
+        )
         fixed_unit_profit = round(1.0 - unit_cost, 4)
     else:
         fixed_unit_profit = None
@@ -185,7 +191,7 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
         verification, verified_edges = await verify_resolution_rules_adversarially(markets, edges)
         if any(e.rejected for e in verified_edges):
             _, _, u_feas, u_infeas = build_logic_graph_and_states(markets, edges)
-            naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=req.budget, fee_per_leg=req.fee_per_leg)
+            naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=req.budget, fee_rate_override=req.fee_rate)
             unverified_profit = naive_opt.guaranteed_min_profit
     else:
         verification = VerificationResult(
@@ -203,7 +209,7 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
         feasible_states=feas,
         infeasible_states=infeas,
         budget=req.budget,
-        fee_per_leg=req.fee_per_leg,
+        fee_rate_override=req.fee_rate,
         unverified_headline_profit=unverified_profit,
         fixed_unit_spread_profit=fixed_unit_profit,
     )
@@ -355,7 +361,7 @@ async def stream_live_board(request: Request):
                                     best_spread_cost = c_val
 
                     ok, final_edges, feas, infeas = build_logic_graph_and_states(markets, auto_edges)
-                    opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
+                    opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0)
                     ver = VerificationResult(passed=True, ambiguity="CLEAR", resolution_rules_compatible=True)
                     auth = evaluate_authority(ver, opt, is_graph_consistent=ok)
                     cert = build_proof_certificate(final_edges, ver, opt, auth)

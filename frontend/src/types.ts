@@ -70,7 +70,7 @@ export interface WorldStateOutcome {
 
 export interface OptimizationResult {
   budget: number;
-  fee_per_leg: number;
+  fee_rate: number;
   guaranteed_min_profit: number;
   unverified_headline_profit: number | null;
   fixed_unit_spread_profit: number | null;

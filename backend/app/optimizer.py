@@ -1,4 +1,4 @@
-"""Exact per-orderbook-level Linear Programming arbitrage optimizer using scipy.optimize.linprog."""
+"""Exact per-orderbook-level Linear Programming arbitrage optimizer using official Polymarket fee formula."""
 
 from __future__ import annotations
 
@@ -9,6 +9,16 @@ import numpy as np
 from scipy.optimize import linprog
 
 from .schemas import MarketInfo, OptimizationResult, OrderbookLevel, OrderLeg, WorldStateOutcome
+
+
+def polymarket_taker_fee_per_share(price: float, fee_rate: float, exponent: float = 1.0) -> float:
+    """
+    Official Polymarket taker fee formula (docs.polymarket.com/trading/fees):
+        fee_per_share = round(feeRate * (p * (1 - p))^exponent, 5)
+    """
+    if fee_rate <= 0.0 or price <= 0.0 or price >= 1.0:
+        return 0.0
+    return round(fee_rate * ((price * (1.0 - price)) ** exponent), 5)
 
 
 def _compute_capital_lock_days(
@@ -39,30 +49,37 @@ def solve_arbitrage_lp(
     feasible_states: List[Dict[str, bool]],
     infeasible_states: List[Dict[str, bool]],
     budget: float = 100.0,
-    fee_per_leg: float = 0.01,
+    fee_rate_override: Optional[float] = None,
     unverified_headline_profit: Optional[float] = None,
     fixed_unit_spread_profit: Optional[float] = None,
     now: Optional[datetime] = None,
 ) -> OptimizationResult:
     """
-    Exact multi-level orderbook LP (each ask level is its own decision variable x_{i,l}):
+    Exact multi-level orderbook LP using Polymarket's official price-dependent taker fee:
+        eff_price_{i,l} = p_{i,l} + rate_i * (p_{i,l} * (1 - p_{i,l}))^exponent_i
         max_{x, t} t
-        s.t.  sum_{i,l} (s_{j,i} - (p_{i,l} + fee)) * x_{i,l} >= t   for all feasible states j
-              sum_{i,l} (p_{i,l} + fee) * x_{i,l} <= budget
+        s.t.  sum_{i,l} (s_{j,i} - eff_price_{i,l}) * x_{i,l} >= t   for all feasible states j
+              sum_{i,l} eff_price_{i,l} * x_{i,l} <= budget
               0 <= x_{i,l} <= L_{i,l}
-              t >= 0  (since x = 0 is always feasible)
+              t >= 0
     """
     lock_days = _compute_capital_lock_days(markets, now=now)
+    effective_report_rate = (
+        fee_rate_override
+        if fee_rate_override is not None
+        else (max((0.0 if m.fees_enabled is False else m.fee_rate) for m in markets) if markets else 0.0)
+    )
+
     if not markets or not feasible_states:
         return OptimizationResult(
             budget=round(budget, 2),
-            fee_per_leg=round(fee_per_leg, 4),
+            fee_rate=round(effective_report_rate, 4),
             guaranteed_min_profit=0.0,
             unverified_headline_profit=unverified_headline_profit,
             fixed_unit_spread_profit=fixed_unit_spread_profit,
             roi_pct=0.0,
             capital_lock_days=lock_days,
-            annualized_roi_pct=0.0,
+            annualized_roi_pct=None,
             total_cost=0.0,
             feasible_state_count=len(feasible_states),
             eliminated_state_count=len(infeasible_states),
@@ -70,36 +87,44 @@ def solve_arbitrage_lp(
             world_states=[],
         )
 
-    # Expand every orderbook level into an exact LP variable
     contracts = []
     for m in markets:
+        m_rate = (
+            fee_rate_override
+            if fee_rate_override is not None
+            else (0.0 if m.fees_enabled is False else m.fee_rate)
+        )
+        m_exp = m.fee_exponent
+
         yes_levels = m.yes_asks if m.yes_asks else [OrderbookLevel(price=m.yes_ask, size=m.yes_liquidity)]
         no_levels = m.no_asks if m.no_asks else [OrderbookLevel(price=m.no_ask, size=m.no_liquidity)]
 
         for lvl_idx, lvl in enumerate(yes_levels):
+            fee_ps = polymarket_taker_fee_per_share(lvl.price, m_rate, m_exp)
             contracts.append({
                 "market_id": m.id,
                 "question": m.question,
                 "side": "BUY_YES",
                 "level_index": lvl_idx,
                 "raw_price": lvl.price,
-                "eff_price": min(1.0, lvl.price + fee_per_leg),
+                "eff_price": min(1.0, lvl.price + fee_ps),
                 "liquidity": max(0.0, lvl.size),
             })
         for lvl_idx, lvl in enumerate(no_levels):
+            fee_ps = polymarket_taker_fee_per_share(lvl.price, m_rate, m_exp)
             contracts.append({
                 "market_id": m.id,
                 "question": m.question,
                 "side": "BUY_NO",
                 "level_index": lvl_idx,
                 "raw_price": lvl.price,
-                "eff_price": min(1.0, lvl.price + fee_per_leg),
+                "eff_price": min(1.0, lvl.price + fee_ps),
                 "liquidity": max(0.0, lvl.size),
             })
 
-    num_vars = len(contracts) + 1  # [x_0, ..., x_{k-1}, t]
+    num_vars = len(contracts) + 1
     c = np.zeros(num_vars, dtype=float)
-    c[-1] = -1.0  # maximize t
+    c[-1] = -1.0
 
     rows = []
     rhs = []
@@ -113,7 +138,6 @@ def solve_arbitrage_lp(
         rows.append(row)
         rhs.append(0.0)
 
-    # Budget constraint includes fee_per_leg consistently: sum (raw_price + fee) * x <= budget
     budget_row = np.zeros(num_vars, dtype=float)
     for idx, ct in enumerate(contracts):
         budget_row[idx] = ct["eff_price"]
@@ -151,7 +175,7 @@ def solve_arbitrage_lp(
                     side=ct["side"],
                     level_index=ct["level_index"],
                     price=round(ct["raw_price"], 4),
-                    effective_price=round(ct["eff_price"], 4),
+                    effective_price=round(ct["eff_price"], 5),
                     shares=round(shares, 2),
                     cost=round(cost, 2),
                     liquidity_cap=round(ct["liquidity"], 2),
@@ -194,7 +218,7 @@ def solve_arbitrage_lp(
 
     return OptimizationResult(
         budget=round(budget, 2),
-        fee_per_leg=round(fee_per_leg, 4),
+        fee_rate=round(effective_report_rate, 4),
         guaranteed_min_profit=round(t_opt, 2),
         unverified_headline_profit=round(unverified_headline_profit, 2) if unverified_headline_profit is not None else None,
         fixed_unit_spread_profit=round(fixed_unit_spread_profit, 2) if fixed_unit_spread_profit is not None else None,

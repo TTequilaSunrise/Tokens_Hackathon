@@ -37,6 +37,8 @@ class MarketInfo(BaseModel):
     slug: str = ""
     neg_risk: bool = False
     fees_enabled: Optional[bool] = None
+    fee_rate: float = Field(default=0.05, ge=0.0, le=0.20)
+    fee_exponent: float = Field(default=1.0, ge=0.5, le=3.0)
 
 
 class LogicEdge(BaseModel):
@@ -88,7 +90,7 @@ class WorldStateOutcome(BaseModel):
 
 class OptimizationResult(BaseModel):
     budget: float
-    fee_per_leg: float
+    fee_rate: float  # Official Polymarket taker feeRate in fee = C * rate * p * (1 - p)
     guaranteed_min_profit: float  # Always >= 0 in LP (x=0 is always feasible)
     unverified_headline_profit: Optional[float] = None  # Profit BEFORE counterexample edge deletion
     fixed_unit_spread_profit: Optional[float] = None    # Can be negative (naive 1-unit spread)
@@ -162,7 +164,7 @@ class CalculatorRequest(BaseModel):
     market_b_liquidity: float = Field(500.0, ge=1.0)
     relation: RelationType = "IMPLIES"
     source_is_b: bool = True  # B => A by default
-    fee_per_leg: float = Field(0.01, ge=0.0, le=0.20)
+    fee_rate: float = Field(0.05, ge=0.0, le=0.20)
     budget: float = Field(100.0, ge=1.0, le=100000.0)
     simulated_multi_leg_flag: bool = False  # Toggle to demo 3+ leg Leg-Risk escalation
     rules_a: str = ""

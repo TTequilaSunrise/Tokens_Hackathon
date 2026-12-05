@@ -102,7 +102,7 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
         verifier_notes="All 3 contracts share identical SEC Form S-1 + NYSE/Nasdaq oracle and UTC cutoffs. Z3 links never-directly-compared pair (m1, m3) with lower spread.",
     )
     ok, aug_edges, feas, infeas = build_logic_graph_and_states(s1_markets, s1_edges)
-    s1_opt = solve_arbitrage_lp(s1_markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
+    s1_opt = solve_arbitrage_lp(s1_markets, feas, infeas, budget=100.0, fee_rate_override=None)
     s1_auth = evaluate_authority(s1_ver, s1_opt, is_graph_consistent=ok)
     s1_cert = build_proof_certificate(aug_edges, s1_ver, s1_opt, s1_auth)
     clusters.append(
@@ -166,7 +166,7 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
     ]
     # 1) Compute headline profit UNDER the false unverified edge (shows what a naive bot would think!)
     _, _, false_feas, false_infeas = build_logic_graph_and_states(s2_markets, s2_false_edges)
-    naive_opt = solve_arbitrage_lp(s2_markets, false_feas, false_infeas, budget=100.0, fee_per_leg=0.01)
+    naive_opt = solve_arbitrage_lp(s2_markets, false_feas, false_infeas, budget=100.0, fee_rate_override=None)
     # Mark edge deleted after Adversarial Verifier finds counterexample
     s2_false_edges[0].rejected = True
 
@@ -192,7 +192,7 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
         true_feas,
         true_infeas,
         budget=100.0,
-        fee_per_leg=0.01,
+        fee_rate_override=None,
         unverified_headline_profit=naive_opt.guaranteed_min_profit,
     )
     s2_auth = evaluate_authority(s2_ver, s2_opt, is_graph_consistent=ok_clean)
@@ -267,7 +267,7 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
         verifier_notes="Both contracts use identical Associated Press race-call oracle and single-seat election scope.",
     )
     ok, aug_edges, feas, infeas = build_logic_graph_and_states(s3_markets, s3_edges)
-    s3_opt = solve_arbitrage_lp(s3_markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
+    s3_opt = solve_arbitrage_lp(s3_markets, feas, infeas, budget=100.0, fee_rate_override=None)
     s3_auth = evaluate_authority(s3_ver, s3_opt, is_graph_consistent=ok)
     s3_cert = build_proof_certificate(aug_edges, s3_ver, s3_opt, s3_auth)
     clusters.append(
