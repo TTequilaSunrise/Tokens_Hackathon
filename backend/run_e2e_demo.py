@@ -71,7 +71,7 @@ def format_cluster(c: dict) -> str:
     else:
         lock_str = ""
     lines.append(
-        f"   - Budget=${opt['budget']:.2f} | Fee=${opt['fee_rate']:.2f} | Cost=${opt['total_cost']:.2f} | "
+        f"   - Budget=${opt['budget']:.2f} | FeeRate={opt['fee_rate']*100:.0f}% | Cost=${opt['total_cost']:.2f} | "
         f"t*=${opt['guaranteed_min_profit']:.2f} ({opt['roi_pct']:.2f}% ROI){lock_str}{headline_str}"
     )
     if opt["legs"]:
