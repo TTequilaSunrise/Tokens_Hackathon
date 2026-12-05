@@ -204,15 +204,15 @@ export default function App() {
                 )}
               </div>
             </div>
-
-            {/* Bottom Live SSE Streaming Board */}
-            <StreamingBoard />
           </>
         )}
 
         {tab === 'calculator' && <InteractiveCalculator />}
 
         {tab === 'evidence' && <EvidenceView />}
+
+        {/* Persistent Live SSE Streaming Board */}
+        <StreamingBoard />
       </main>
     </div>
   );

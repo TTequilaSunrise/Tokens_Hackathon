@@ -285,8 +285,11 @@ async def get_gold_eval_report() -> dict:
     return json.loads(eval_path.read_text(encoding="utf-8"))
 
 
+from fastapi import FastAPI, HTTPException, Request
+
+
 @app.get("/api/stream")
-async def stream_live_board():
+async def stream_live_board(request: Request):
     """
     Server-Sent Events (SSE) live streaming board endpoint:
       1. Immediately replays the latest real snapshots from backend/evidence/forward_snapshots.jsonl.
@@ -301,10 +304,11 @@ async def stream_live_board():
     forward_log = Path(__file__).resolve().parents[1] / "evidence" / "forward_snapshots.jsonl"
 
     async def event_generator():
-        # 1) Replay latest 8 real forward snapshots immediately so board is alive on connect
         if forward_log.exists():
             lines = [l for l in forward_log.read_text(encoding="utf-8").splitlines() if l.strip()]
             for raw in lines[-8:]:
+                if await request.is_disconnected():
+                    return
                 try:
                     snap = json.loads(raw)
                     snap["stream_type"] = "REPLAY_SNAPSHOT"
@@ -312,9 +316,8 @@ async def stream_live_board():
                 except Exception:
                     continue
 
-        # 2) Continuously stream live Polymarket L2 CLOB ticks + hot-path Z3/LP latency
         tick_idx = 0
-        while True:
+        while not await request.is_disconnected():
             try:
                 t_clob = time.perf_counter()
                 clusters = await fetch_live_event_clusters(max_events=4, max_markets_per_event=3, gamma_limit=20)
