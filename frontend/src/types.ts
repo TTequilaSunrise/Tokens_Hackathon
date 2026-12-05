@@ -105,7 +105,7 @@ export interface ProofCertificate {
 export interface OpportunityCluster {
   cluster_id: string;
   title: string;
-  source: 'live' | 'curated';
+  source: 'live' | 'curated' | 'recorded';
   fetched_at: string;
   markets: MarketInfo[];
   edges: LogicEdge[];
@@ -116,7 +116,8 @@ export interface OpportunityCluster {
 }
 
 export interface StreamTick {
-  stream_type: 'LIVE_CLOB_TICK' | 'REPLAY_SNAPSHOT' | 'HEARTBEAT';
+  stream_type: 'LIVE_CLOB_TICK' | 'REPLAY_SNAPSHOT' | 'REPLAY_FRAME' | 'HEARTBEAT';
+  source?: 'recorded' | 'curated';
   snapshot_at: string;
   cluster_id?: string;
   title?: string;
@@ -127,9 +128,9 @@ export interface StreamTick {
   certificate_hash?: string;
   temporal_guardrail_blocked?: number;
   latency_ms?: {
-    clob_fetch_ms: number;
+    clob_fetch_ms?: number;
     z3_lp_gate_ms: number;
-    data_to_submit_ms: number;
+    data_to_submit_ms?: number;
   };
   error?: string;
 }
@@ -139,7 +140,7 @@ export interface PaperTradeRecord {
   timestamp: string;
   cluster_id: string;
   title: string;
-  source: 'live' | 'curated' | 'sandbox';
+  source: 'live' | 'curated' | 'recorded' | 'sandbox';
   decision: string;
   risk_tier: string;
   guaranteed_min_profit: number;

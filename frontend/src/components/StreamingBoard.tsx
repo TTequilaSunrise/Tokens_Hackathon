@@ -9,12 +9,23 @@ function decisionBadgeClass(dec?: string) {
   return 'badge badge-notrade';
 }
 
+function feedBadge(t: StreamTick): { cls: string; label: string } {
+  if (t.stream_type === 'LIVE_CLOB_TICK') return { cls: 'badge-live', label: 'LIVE TICK' };
+  if (t.stream_type === 'REPLAY_FRAME') {
+    return t.source === 'curated'
+      ? { cls: 'badge-human', label: 'CURATED' }
+      : { cls: 'badge-notrade', label: 'RECORDED' };
+  }
+  return { cls: 'badge-notrade', label: 'FORWARD LOG' };
+}
+
 export function StreamingBoard() {
   const [ticks, setTicks] = useState<StreamTick[]>([]);
   const [paused, setPaused] = useState(false);
   const [connected, setConnected] = useState(false);
   const [liveCount, setLiveCount] = useState(0);
   const pausedRef = useRef(false);
+  const isReplay = ticks.some((t) => t.stream_type === 'REPLAY_FRAME');
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -30,7 +41,7 @@ export function StreamingBoard() {
         const parsed: StreamTick = JSON.parse(ev.data);
         if (parsed.stream_type === 'HEARTBEAT') return;
         setConnected(true);
-        if (parsed.stream_type === 'LIVE_CLOB_TICK') {
+        if (parsed.stream_type === 'LIVE_CLOB_TICK' || parsed.stream_type === 'REPLAY_FRAME') {
           setLiveCount((c) => c + 1);
         }
         setTicks((prev) => [parsed, ...prev].slice(0, 40));
@@ -48,7 +59,7 @@ export function StreamingBoard() {
       <div className="panel-header">
         <div className="panel-title">
           <Radio size={14} />
-          Live Polymarket L2 Streaming Board (SSE)
+          {isReplay ? 'Recorded Polymarket L2 Replay (offline, SSE)' : 'Live Polymarket L2 Streaming Board (SSE)'}
           <span
             className={`badge ${connected && !paused ? 'badge-auto' : 'badge-notrade'}`}
             style={{ marginLeft: 6 }}
@@ -60,7 +71,7 @@ export function StreamingBoard() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span className="mono" style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
-            Live ticks: <strong style={{ color: 'var(--text-primary)' }}>{liveCount}</strong> · Buffer:{' '}
+            {isReplay ? 'Replayed ticks' : 'Live ticks'}: <strong style={{ color: 'var(--text-primary)' }}>{liveCount}</strong> · Buffer:{' '}
             {ticks.length}
           </span>
           <button
@@ -104,19 +115,13 @@ export function StreamingBoard() {
                 return (
                   <tr
                     key={`${t.snapshot_at}-${t.cluster_id}-${idx}`}
-                    className={idx === 0 && t.stream_type === 'LIVE_CLOB_TICK' ? 'tick-new' : ''}
+                    className={idx === 0 && t.stream_type !== 'REPLAY_SNAPSHOT' ? 'tick-new' : ''}
                   >
                     <td className="mono" style={{ color: 'var(--text-secondary)' }}>
                       {timeStr}
                     </td>
                     <td>
-                      <span
-                        className={`badge ${
-                          t.stream_type === 'LIVE_CLOB_TICK' ? 'badge-live' : 'badge-notrade'
-                        }`}
-                      >
-                        {t.stream_type === 'LIVE_CLOB_TICK' ? 'LIVE TICK' : 'FORWARD LOG'}
-                      </span>
+                      <span className={`badge ${feedBadge(t).cls}`}>{feedBadge(t).label}</span>
                     </td>
                     <td style={{ fontWeight: 500, maxWidth: 270, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {t.title || t.cluster_id}

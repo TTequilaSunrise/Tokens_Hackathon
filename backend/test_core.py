@@ -124,6 +124,71 @@ def test_explicit_now_parameter_determinism() -> None:
     assert opt.capital_lock_days == 31
 
 
+def test_replay_recomputes_decisions_from_recorded_asks() -> None:
+    """Offline replay re-runs Z3 + LP + gate on every recorded frame; outputs are never stored."""
+    import pytest
+
+    from app import replay
+
+    if not replay.has_recording():
+        pytest.skip("no recording in backend/replay/")
+    clusters_meta, frames = replay.load_recording()
+    assert frames
+    allowed = {"AUTO_EXECUTE", "HUMAN_APPROVAL", "REJECTED", "NO_TRADE"}
+    for frame in frames[:40]:
+        meta = clusters_meta[frame["cluster_id"]]
+        cluster, _ms, markets = replay.evaluate_frame(meta, frame)
+        again, _ms2, _ = replay.evaluate_frame(meta, frame)
+        assert cluster.optimization.guaranteed_min_profit >= 0.0
+        assert cluster.authority.decision in allowed
+        assert cluster.source == "recorded"
+        assert cluster.proof_certificate.certificate_hash == again.proof_certificate.certificate_hash
+        for m in markets:
+            recorded = frame["asks"][m.slug]
+            assert [(l.price, l.size) for l in m.yes_asks] == [tuple(x) for x in recorded["yes"]]
+            assert [(l.price, l.size) for l in m.no_asks] == [tuple(x) for x in recorded["no"]]
+
+
+def test_replay_stream_is_labelled_and_offline() -> None:
+    """The offline stream yields RECORDED ticks plus clearly labelled CURATED ones, with no network."""
+    import asyncio
+    import json
+
+    import pytest
+
+    from app import replay
+
+    if not replay.has_recording():
+        pytest.skip("no recording in backend/replay/")
+
+    async def collect(n: int) -> list:
+        seen = 0
+
+        async def is_disconnected() -> bool:
+            return seen >= n
+
+        out = []
+        async for chunk in replay.stream(is_disconnected, seconds_per_tick=0.0):
+            out.append(json.loads(chunk[len("data: "):]))
+            seen += 1
+        return out
+
+    ticks = asyncio.run(collect(60))
+    assert len(ticks) == 60
+    assert all(t["stream_type"] == "REPLAY_FRAME" for t in ticks)
+    assert {t["source"] for t in ticks} == {"recorded", "curated"}
+    assert all(t["source"] == "curated" for t in ticks if t["cluster_id"].startswith("curated_"))
+
+
+def test_offline_flag_reads_environment(monkeypatch) -> None:
+    from app import replay
+
+    monkeypatch.setenv("LOGICARB_OFFLINE", "1")
+    assert replay.is_offline() is True
+    monkeypatch.setenv("LOGICARB_OFFLINE", "0")
+    assert replay.is_offline() is False
+
+
 if __name__ == "__main__":
     tests = [
         test_official_polymarket_fee_three_tiers,

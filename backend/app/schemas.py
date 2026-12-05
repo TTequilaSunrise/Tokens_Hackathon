@@ -126,7 +126,7 @@ class ProofCertificate(BaseModel):
 class OpportunityCluster(BaseModel):
     cluster_id: str
     title: str
-    source: Literal["live", "curated"] = "live"
+    source: Literal["live", "curated", "recorded"] = "live"
     fetched_at: str
     markets: List[MarketInfo]
     edges: List[LogicEdge]
@@ -141,7 +141,7 @@ class PaperTradeRecord(BaseModel):
     timestamp: str
     cluster_id: str
     title: str
-    source: Literal["live", "curated", "sandbox"] = "curated"
+    source: Literal["live", "curated", "recorded", "sandbox"] = "curated"
     decision: str
     risk_tier: str
     guaranteed_min_profit: float

@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from .agents import discover_logical_relations, verify_resolution_rules_adversarially
+from . import replay as replay_mod
 from .curated_scenarios import build_curated_scenarios
 from .logic_graph import build_logic_graph_and_states, filter_deterministic_edge_errors
 from .optimizer import polymarket_taker_fee_per_share, solve_arbitrage_lp
@@ -53,6 +54,8 @@ async def health() -> dict:
         "status": "ok",
         "service": "LogicArb Proof-Carrying Agent API",
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "mode": "offline_replay" if replay_mod.is_offline() else "live",
+        "recording_available": replay_mod.has_recording(),
         "curated_count": len(_curated_cache),
         "live_cached_count": len(_live_cache),
     }
@@ -72,6 +75,20 @@ async def scan_live_polymarket(
     Full live pipeline: Polymarket Gamma (full rules + feeSchedule) + CLOB (exact levels)
     -> Gemini Discovery -> Gemini Adversarial Verifier -> Z3 -> SciPy Per-Level LP -> Authority Gate.
     """
+    if replay_mod.is_offline():
+        if not replay_mod.has_recording():
+            raise HTTPException(
+                status_code=503,
+                detail="Offline mode needs backend/replay/. Run backend/record_replay.py once, online.",
+            )
+        recorded = replay_mod.latest_clusters(budget=budget)
+        for c in recorded:
+            if c.authority.decision in ("AUTO_EXECUTE", "REJECTED"):
+                ledger.record_cluster_action(c)
+        _live_cache.clear()
+        _live_cache.extend(recorded)
+        return {"opportunities": recorded}
+
     cross_clusters = await fetch_cross_event_semantic_clusters()
     same_event_clusters = await fetch_live_event_clusters(max_events=max_events, max_markets_per_event=4)
     raw_clusters = cross_clusters + same_event_clusters
@@ -312,6 +329,11 @@ async def stream_live_board(request: Request):
     forward_log = Path(__file__).resolve().parents[1] / "evidence" / "forward_snapshots.jsonl"
 
     async def event_generator():
+        if replay_mod.is_offline() and replay_mod.has_recording():
+            async for chunk in replay_mod.stream(request.is_disconnected):
+                yield chunk
+            return
+
         if forward_log.exists():
             lines = [l for l in forward_log.read_text(encoding="utf-8").splitlines() if l.strip()]
             for raw in lines[-8:]:
@@ -387,6 +409,11 @@ async def stream_live_board(request: Request):
                     }
                     yield f"data: {json.dumps(payload)}\n\n"
             except Exception as exc:
+                if replay_mod.has_recording():
+                    # Network unavailable mid-demo: carry on from the recording instead of going quiet.
+                    async for chunk in replay_mod.stream(request.is_disconnected):
+                        yield chunk
+                    return
                 yield f"data: {json.dumps({'stream_type': 'HEARTBEAT', 'snapshot_at': datetime.now(timezone.utc).isoformat(), 'error': str(exc)})}\n\n"
 
             await asyncio.sleep(6.0)

@@ -43,6 +43,30 @@ npm --prefix frontend install
 npm --prefix frontend run dev   # http://localhost:5173 (auto-proxies /api to :8000)
 ```
 
+## Offline demo (no network, no Gemini key)
+
+Record once, online (about 12 minutes of real Polymarket order books, plus one Gemini pass per cluster):
+
+```bash
+python3 backend/record_replay.py --events 8 --minutes 12 --interval 15
+```
+
+This writes `backend/replay/clusters.json` (rules, fee schedules, verified edges, verifier verdict) and
+`backend/replay/frames.jsonl` (recorded ask ladders). Both are committed. Then run anywhere:
+
+```bash
+LOGICARB_OFFLINE=1 uvicorn app.main:app --app-dir backend --port 8000
+cd frontend && npm run dev
+```
+
+In offline mode `/api/stream` replays the recording in a loop and `/api/scan-live` loads the latest recorded
+frames. Only the inputs are recorded: Z3, the per-level LP, the authority gate and the proof certificates are
+recomputed on every frame. The board labels every row `RECORDED`, or `CURATED` for the stress scenarios that are
+interleaved so the demo also shows act / ask / refuse. Curated rows are not market data. If the network drops
+during a live demo, `/api/stream` falls back to the recording by itself.
+
+The interactive sandbox works offline, except "run LLM verifier", which still needs Gemini.
+
 ## API Endpoints
 
 - `GET /api/health` — Service health & cache status

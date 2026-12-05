@@ -1,0 +1,731 @@
+{
+  "kraken-ipo-in-2025": {
+    "title": "Kraken IPO by ___ ?",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Kraken IPO by December 31, 2026?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Kraken completes an Initial Public Offering (IPO) by the listed date ET, as confirmed by official company announcements and credible news sources. Otherwise, this market will resolve to \"No.\"\n\nThe IPO refers to the first sale of stock by the listed company to the public on any recognized stock exchange.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No.\"\n\nThe resolution source for this market is a consensus of credible reporting.",
+        "slug": "kraken-ipo-by-december-31-2026-513",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Kraken IPO by December 31, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used.",
+        "slug": "kraken-ipo-by-december-31-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Kraken IPO by March 31, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-04-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used.",
+        "slug": "kraken-ipo-by-march-31-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m4",
+        "question": "Kraken IPO by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Kraken shares are listed on a public securities exchange and open for trading by 11:59 PM ET on the listed date. Otherwise, this market will resolve to \"No\".\n\nTo qualify, the IPO must result in the company's shares being listed on a public securities exchange and open for trading. Filing an S-1 or announcing IPO intentions alone does not qualify.\n\nIf Kraken is acquired by another company that is already public, this market will immediately resolve to \"No\".\n\nThe primary resolution source for this market is official filings and announcements from Kraken and the relevant securities exchange on which the shares are listed, including SEC filings (e.g., Form S-1, Form 8-A), exchange listing confirmations, and official press releases from Kraken; however a consensus of credible reporting may also be used.",
+        "slug": "kraken-ipo-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m3",
+        "target": "m4",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An IPO by March 31, 2027 implies an IPO by June 30, 2027, as March 31 falls prior to June 30.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An IPO by December 31, 2026 implies an IPO by March 31, 2027, since Dec 31, 2026 is earlier than March 31, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m4",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An IPO by December 31, 2026 implies an IPO by June 30, 2027, since Dec 31, 2026 is earlier than June 30, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An IPO by December 31, 2026 implies an IPO by December 31, 2027, since Dec 31, 2026 is earlier than Dec 31, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An IPO by March 31, 2027 implies an IPO by December 31, 2027, since March 31, 2027 is earlier than Dec 31, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m4",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An IPO by June 30, 2027 implies an IPO by December 31, 2027, since June 30, 2027 is earlier than Dec 31, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m1",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "[DETERMINISTIC TEMPORAL GUARDRAIL BLOCKED] Later deadline (2027-03-31) CANNOT imply earlier deadline (2026-12-31). Original LLM claim: An IPO by March 31, 2027 implies an IPO by December 31, 2026? Wait, March 31, 2027 is AFTER December 31, 2026. Let's fix temporal order.",
+        "rejected": true
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All proposed edges correctly capture the monotonic time-bound relations for Kraken IPO milestone markets. Earlier deadlines cleanly imply later deadlines."
+    }
+  },
+  "uk-election-called-by": {
+    "title": "UK election called by...?",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Will the next UK election be called by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if the date of the next UK general election is declared by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor this market to resolve to \"Yes\" it is only necessary that the election date be declared, not that the election actually occur within the market timeframe.\n\nThe primary resolution source for this market will be official information from the government of the United Kingdom, however a consensus of credible reporting will also be used.",
+        "slug": "will-the-next-uk-election-be-called-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Will the next UK election be called by December 31, 2026?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if the date of the next UK general election is declared by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor this market to resolve to \"Yes\" it is only necessary that the election date be declared, not that the election actually occur within the market timeframe.\n\nThe primary resolution source for this market will be official information from the government of the United Kingdom, however a consensus of credible reporting will also be used.",
+        "slug": "will-the-next-uk-election-be-called-by-december-31-2026",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m2",
+        "target": "m1",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If the next UK election is called by December 31, 2026, it is automatically called by June 30, 2027.",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "The logical implication holds strictly due to the subset relationship of the time intervals."
+    }
+  },
+  "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025": {
+    "title": "Ukraine recognizes Russian sovereignty over its territory by...?",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2026?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify.",
+        "slug": "ukraine-recognizes-russian-sovereignty-over-its-territory-by-december-31-2026",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Ukraine recognizes Russian sovereignty over its territory by December 31, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify.",
+        "slug": "ukraine-recognizes-russian-sovereignty-over-its-territory-by-december-31-2027",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Ukraine recognizes Russian sovereignty over its territory by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if a deal in which Ukraine agrees to formally recognize Russian sovereignty over any UN-recognized Ukrainian territory is reached between the Russian Federation and Ukraine by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe deal must be a publicly announced mutual agreement. \n\nIf such an agreement is officially reached before the resolution date, this market will resolve to \"Yes\", regardless of if/when the agreement goes into effect.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory for any amount of time will count.\n\nAn agreement by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory as a precondition of a more comprehensive peace process or deal will qualify, even if the agreement is not finalized or part of a formalized peace deal. The September 8, 1995, “Agreed Basic Principles” between Bosnia and Yugoslavia, which recognized the borders and sovereignty of Bosnia and Herzegovina, and was later formalized through the Dayton Peace Agreement, is an example of a qualifying agreement.\n\nAn official unilateral pledge by Ukraine formally recognizing Russian sovereignty over any UN-recognized Ukrainian territory will qualify for a “Yes” resolution even if not part of an agreement with Russia.\n\nThe April 19, 2013, Brussels Agreement between Serbia and Kosovo, in which Serbia recognized Kosovo’s de facto administration but did not formally grant de jure recognition, would not be considered a qualifying agreement under this market, as this market requires formal recognition of sovereignty rather than acknowledgment of administrative control.\n\nThe primary resolution source for this market will be an official announcement by Ukraine and/or the Russian Federation, however, an overwhelming consensus of credible reporting confirming an agreement has been reached will also qualify.",
+        "slug": "ukraine-recognizes-russian-sovereignty-over-its-territory-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m1",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If Ukraine recognizes Russian sovereignty by Dec 31, 2026, it necessarily also does so by June 30, 2027, because the earlier deadline falls within the broader timeframe.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If Ukraine recognizes Russian sovereignty by Dec 31, 2026, it necessarily also does so by Dec 31, 2027, as the 2026 deadline is a strict subset of the 2027 deadline.",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If Ukraine recognizes Russian sovereignty by June 30, 2027, it necessarily also does so by Dec 31, 2027, because the June 30 deadline is within the 2027 calendar year.",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All proposed logical edges correctly capture the temporal subset relationships between nested deadlines with identical resolution criteria."
+    }
+  },
+  "ukraine-election-called-in-2025": {
+    "title": "Ukraine election called by...?",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Ukraine election called by December 31, 2026?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2026, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used.",
+        "slug": "ukraine-election-called-by-december-31-2026-924",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Ukraine election called by December 31, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and December 31, 2027, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used.",
+        "slug": "ukraine-election-called-by-december-31-2027",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Ukraine election called by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if the next Ukrainian presidential election is scheduled by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThis market is about whether a date for the next Ukrainian election is announced between market creation and June 30, 2027, 11:59 PM ET. Whether the election is supposed to take place during this timeframe or later will have no effect on the resolution of this market.\n\nThe primary resolution source for this market is official information from the Government of Ukraine; however, a consensus of credible reporting may also be used.",
+        "slug": "ukraine-election-called-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m1",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If the Ukraine election is called by Dec 31, 2026, it is necessarily called by June 30, 2027, because Dec 31, 2026 is earlier than June 30, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If the Ukraine election is called by June 30, 2027, it is necessarily called by Dec 31, 2027, because June 30, 2027 is earlier than Dec 31, 2027.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If the Ukraine election is called by Dec 31, 2026, it is necessarily called by Dec 31, 2027, because Dec 31, 2026 is earlier than Dec 31, 2027.",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All proposed logical implication edges correctly capture the subset relationship of time intervals for the event being scheduled."
+    }
+  },
+  "will-any-country-leave-nato-in-2025": {
+    "title": "Will any country leave NATO by...?",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Will any country leave NATO by December 31, 2026?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used.",
+        "slug": "will-any-country-leave-nato-by-december-31-2026",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Will any country leave NATO by December 31, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used.",
+        "slug": "will-any-country-leave-nato-by-december-31-2027",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Will any country leave NATO by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if any member state formally withdraws from NATO or provides an official notice of denunciation to NATO by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA notice of denunciation refers to the submission of a notice of withdrawal as per Article 13 of the North Atlantic Treaty.\n\nA country's exit from NATO’s integrated military command structure will not be sufficient to resolve this market to \"Yes\". That country must either withdraw or submit a notice of denunciation to trigger a \"Yes\" resolution.\n\nThe resolution source will be official information from the relevant government and NATO, however a consensus of credible reporting may also be used.",
+        "slug": "will-any-country-leave-nato-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": false,
+        "fee_rate": 0.0,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m1",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If a country leaves NATO by December 31, 2026, the deadline of June 30, 2027 is also satisfied.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If a country leaves NATO by December 31, 2026, the deadline of December 31, 2027 is also satisfied.",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If a country leaves NATO by June 30, 2027, the deadline of December 31, 2027 is also satisfied.",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All temporal containment relationships between the markets are logically sound and properly verified."
+    }
+  },
+  "taylor-swift-pregnant-in-2025": {
+    "title": "Taylor Swift pregnant by...?",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Taylor Swift pregnant before 2028?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered.",
+        "slug": "taylor-swift-pregnant-before-2028",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Taylor Swift pregnant before 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between December 28, 2025, and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered.",
+        "slug": "taylor-swift-pregnant-before-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Taylor Swift pregnant by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T03:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Taylor Swift announces that she is pregnant between market creation and June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nOnly credible announcements will qualify. Pregnancy announcements that are not credible, for example jokes, will not suffice.    \n\nThe resolution source will be statements from Taylor Swift or her representatives; however, a definitive consensus of credible media reporting may be considered.",
+        "slug": "taylor-swift-pregnant-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m2",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If Taylor Swift announces a pregnancy before the end of 2026 (m2), she automatically has announced a pregnancy by June 30, 2027 (m3).",
+        "rejected": false
+      },
+      {
+        "source": "m2",
+        "target": "m1",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If Taylor Swift announces a pregnancy before the end of 2026 (m2), she automatically has announced a pregnancy before 2028 (m1).",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m1",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "If Taylor Swift announces a pregnancy by June 30, 2027 (m3), she automatically has announced a pregnancy before 2028 (m1).",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All proposed logical implication edges correctly reflect the subset relationships of the time windows for pregnancy announcements across the markets."
+    }
+  },
+  "hyperliquid-airdop-by": {
+    "title": "Hyperliquid airdrop by ....? ",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Will Hyperliquid perform an airdrop by December 31, 2026? ",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-01-01T04:59:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used.",
+        "slug": "will-hyperliquid-perform-an-airdrop-by-december-31-2026",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Will Hyperliquid perform an airdrop by June 30, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2027-07-01T04:00:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by June 30, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used.",
+        "slug": "will-hyperliquid-perform-an-airdrop-by-june-30-2027",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Will Hyperliquid perform an airdrop by December 31, 2027?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-01-01T05:00:00Z",
+        "rules_text": "This market will resolve to \"Yes\" if Hyperliquid performs a second airdrop by December 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market \"locked\" tokens or non-swappable tokens will not suffice to resolve this market to \"Yes\". Airdrops of NFTs will not qualify.\n\nThe primary resolution source for this market is on-chain information and official information from Hyperliquid, however a consensus of credible reporting will also be used.",
+        "slug": "will-hyperliquid-perform-an-airdrop-by-december-31-2027-117",
+        "neg_risk": false,
+        "fees_enabled": true,
+        "fee_rate": 0.01,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m1",
+        "target": "m2",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An airdrop by December 31, 2026 strictly implies an airdrop by June 30, 2027 since the earlier date falls within the broader timeframe.",
+        "rejected": false
+      },
+      {
+        "source": "m2",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An airdrop by June 30, 2027 strictly implies an airdrop by December 31, 2027 since the earlier date falls within the broader timeframe.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m3",
+        "relation": "IMPLIES",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "An airdrop by December 31, 2026 strictly implies an airdrop by December 31, 2027 since the earlier date falls within the broader timeframe.",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All proposed logical edges correctly represent monotonic time horizons for identical conditional markets."
+    }
+  },
+  "democratic-presidential-nominee-2028": {
+    "title": "Democratic Presidential Nominee 2028",
+    "markets": [
+      {
+        "id": "m1",
+        "question": "Will Hillary Clinton win the 2028 Democratic presidential nomination?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-11-08T04:59:00Z",
+        "rules_text": "This market will resolve to “Yes” if the named individual wins and accepts the 2028 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources.\n\nAny replacement of the democratic nominee before election day will not change the resolution of the market.",
+        "slug": "will-hillary-clinton-win-the-2028-democratic-presidential-nomination",
+        "neg_risk": true,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m2",
+        "question": "Will Oprah Winfrey win the 2028 Democratic presidential nomination?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-11-08T04:59:00Z",
+        "rules_text": "This market will resolve to “Yes” if the named individual wins and accepts the 2028 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources.\n\nAny replacement of the democratic nominee before election day will not change the resolution of the market.",
+        "slug": "will-oprah-winfrey-win-the-2028-democratic-presidential-nomination",
+        "neg_risk": true,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m3",
+        "question": "Will Phil Murphy win the 2028 Democratic presidential nomination?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-11-08T04:59:00Z",
+        "rules_text": "This market will resolve to “Yes” if the named individual wins and accepts the 2028 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources.\n\nAny replacement of the democratic nominee before election day will not change the resolution of the market.",
+        "slug": "will-phil-murphy-win-the-2028-democratic-presidential-nomination-611",
+        "neg_risk": true,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      },
+      {
+        "id": "m4",
+        "question": "Will Kim Kardashian win the 2028 Democratic presidential nomination?",
+        "resolution_source": "Polymarket UMA Oracle",
+        "end_date": "2028-11-08T04:59:00Z",
+        "rules_text": "This market will resolve to “Yes” if the named individual wins and accepts the 2028 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources.\n\nAny replacement of the democratic nominee before election day will not change the resolution of the market.",
+        "slug": "will-kim-kardashian-win-the-2028-democratic-presidential-nomination",
+        "neg_risk": true,
+        "fees_enabled": true,
+        "fee_rate": 0.05,
+        "fee_exponent": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "m1",
+        "target": "m2",
+        "relation": "MUTUALLY_EXCLUSIVE",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "A political party can only have one presidential nominee; Hillary Clinton and Oprah Winfrey cannot both win the 2028 Democratic nomination.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m3",
+        "relation": "MUTUALLY_EXCLUSIVE",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "A political party can only have one presidential nominee; Hillary Clinton and Phil Murphy cannot both win the 2028 Democratic nomination.",
+        "rejected": false
+      },
+      {
+        "source": "m1",
+        "target": "m4",
+        "relation": "MUTUALLY_EXCLUSIVE",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "A political party can only have one presidential nominee; Hillary Clinton and Kim Kardashian cannot both win the 2028 Democratic nomination.",
+        "rejected": false
+      },
+      {
+        "source": "m2",
+        "target": "m3",
+        "relation": "MUTUALLY_EXCLUSIVE",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "A political party can only have one presidential nominee; Oprah Winfrey and Phil Murphy cannot both win the 2028 Democratic nomination.",
+        "rejected": false
+      },
+      {
+        "source": "m2",
+        "target": "m4",
+        "relation": "MUTUALLY_EXCLUSIVE",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "A political party can only have one presidential nominee; Oprah Winfrey and Kim Kardashian cannot both win the 2028 Democratic nomination.",
+        "rejected": false
+      },
+      {
+        "source": "m3",
+        "target": "m4",
+        "relation": "MUTUALLY_EXCLUSIVE",
+        "inferred_by": "LLM_DISCOVERY",
+        "confidence": 0.99,
+        "reasoning": "A political party can only have one presidential nominee; Phil Murphy and Kim Kardashian cannot both win the 2028 Democratic nomination.",
+        "rejected": false
+      }
+    ],
+    "verification": {
+      "passed": true,
+      "ambiguity": "CLEAR",
+      "resolution_rules_compatible": true,
+      "checked_dimensions": [
+        "Oracle Source",
+        "Cutoff Timezone",
+        "Threshold Definition",
+        "Edge-case Cancellation"
+      ],
+      "counterexample": null,
+      "counterexample_state": null,
+      "verifier_notes": "All proposed edges correctly identify mutual exclusivity between different candidates winning the single Democratic presidential nomination."
+    }
+  }
+}

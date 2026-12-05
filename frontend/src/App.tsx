@@ -23,6 +23,7 @@ export default function App() {
   const [scanning, setScanning] = useState(false);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [offline, setOffline] = useState(false);
 
   const loadOpportunities = async () => {
     try {
@@ -39,6 +40,13 @@ export default function App() {
       setErrorMsg('Backend API offline on port 8000 — start uvicorn app.main:app --app-dir backend --port 8000');
     }
   };
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((r) => r.json())
+      .then((h) => setOffline(h.mode === 'offline_replay'))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     void loadOpportunities();
@@ -122,6 +130,14 @@ export default function App() {
         </nav>
 
         <div className="topbar-actions">
+          {offline && (
+            <span id="badge-offline" className="badge badge-human" title="No network or Gemini needed; inputs come from backend/replay/">
+              OFFLINE REPLAY
+            </span>
+          )}
+          <a id="link-story" className="btn" href="#/" style={{ textDecoration: 'none' }}>
+            The story
+          </a>
           <button
             id="btn-scan-live"
             className="btn btn-primary"
@@ -129,7 +145,7 @@ export default function App() {
             onClick={() => void handleScanLive()}
           >
             <Radar size={14} />
-            {scanning ? 'Scanning Live Polymarket…' : 'Scan Live Polymarket'}
+            {scanning ? (offline ? 'Loading recording…' : 'Scanning Live Polymarket…') : offline ? 'Load Recorded Scan' : 'Scan Live Polymarket'}
           </button>
         </div>
       </header>
@@ -161,7 +177,7 @@ export default function App() {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                         <span className={`badge ${opp.source === 'live' ? 'badge-live' : 'badge-notrade'}`}>
-                          {opp.source === 'live' ? 'LIVE POLYMARKET' : 'CURATED DEMO'}
+                          {opp.source === 'live' ? 'LIVE POLYMARKET' : opp.source === 'recorded' ? 'RECORDED POLYMARKET' : 'CURATED DEMO'}
                         </span>
                         <span className={decisionBadge(opp.authority.decision)}>
                           {opp.authority.decision}
