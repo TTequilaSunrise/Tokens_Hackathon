@@ -200,6 +200,7 @@ class PaperTradingLedger:
             timestamp=ts,
             cluster_id=cluster.cluster_id,
             title=cluster.title,
+            source="sandbox" if cluster.cluster_id == "interactive_sandbox" else cluster.source,
             decision=decision,
             risk_tier=cluster.authority.risk_tier,
             guaranteed_min_profit=cluster.optimization.guaranteed_min_profit,
@@ -218,5 +219,6 @@ class PaperTradingLedger:
             pass
         return rec
 
-    def list_records(self, limit: int = 50) -> List[PaperTradeRecord]:
-        return self._records[:limit]
+    def list_records(self, limit: int = 50, source: str | None = None) -> List[PaperTradeRecord]:
+        items = self._records if not source else [r for r in self._records if r.source == source]
+        return items[:limit]

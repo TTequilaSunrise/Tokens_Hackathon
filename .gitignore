@@ -18,4 +18,5 @@ frontend/dist/
 # Logs & local state
 *.log
 backend/audit_log.jsonl
+backend/cache/
 .DS_Store

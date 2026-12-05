@@ -11,9 +11,12 @@ from scipy.optimize import linprog
 from .schemas import MarketInfo, OptimizationResult, OrderbookLevel, OrderLeg, WorldStateOutcome
 
 
-def _compute_capital_lock_days(markets: List[MarketInfo]) -> Optional[int]:
+def _compute_capital_lock_days(
+    markets: List[MarketInfo],
+    now: Optional[datetime] = None,
+) -> Optional[int]:
     """Returns days until the latest market end_date (capital lockup horizon)."""
-    now = datetime.now(timezone.utc)
+    ref_now = now or datetime.now(timezone.utc)
     max_days: Optional[int] = None
     for m in markets:
         if not m.end_date:
@@ -23,7 +26,7 @@ def _compute_capital_lock_days(markets: List[MarketInfo]) -> Optional[int]:
             dt = datetime.fromisoformat(dt_str)
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=timezone.utc)
-            days = max(1, int((dt - now).total_seconds() // 86400))
+            days = max(1, int((dt - ref_now).total_seconds() // 86400))
             if max_days is None or days > max_days:
                 max_days = days
         except Exception:
@@ -39,6 +42,7 @@ def solve_arbitrage_lp(
     fee_per_leg: float = 0.01,
     unverified_headline_profit: Optional[float] = None,
     fixed_unit_spread_profit: Optional[float] = None,
+    now: Optional[datetime] = None,
 ) -> OptimizationResult:
     """
     Exact multi-level orderbook LP (each ask level is its own decision variable x_{i,l}):
@@ -48,7 +52,7 @@ def solve_arbitrage_lp(
               0 <= x_{i,l} <= L_{i,l}
               t >= 0  (since x = 0 is always feasible)
     """
-    lock_days = _compute_capital_lock_days(markets)
+    lock_days = _compute_capital_lock_days(markets, now=now)
     if not markets or not feasible_states:
         return OptimizationResult(
             budget=round(budget, 2),

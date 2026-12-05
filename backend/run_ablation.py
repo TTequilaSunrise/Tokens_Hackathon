@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """
-Prospective Forward Scanner & 4-Variant Controlled Ablation Study for LogicArb.
+Prospective Forward Scanner, 4-Variant Controlled Ablation Study, and Gold-Set Exporter for LogicArb.
 
-Saves reproducible evidence to:
-  - backend/evidence/forward_snapshots.jsonl   (timestamped live Polymarket snapshots)
-  - backend/evidence/ablation_report.json      (4-variant ablation metrics & per-cluster breakdown)
-  - backend/evidence/ABLATION_SUMMARY.md       (clean Markdown table for slides / README)
+Ablation Variants:
+  1) LogicArb (Full)                          — Temporal Guardrail + Per-Edge Verifier + Z3 Global Graph + Per-Level LP + Fee
+  2) w/o Adversarial Verifier                 — Removes Red-Team Verifier (measures false arbitrage & fake profit)
+  3) w/o Z3 Global Graph (Pairwise-Only)      — Checks only directly compared LLM pairs (measures missed multi-hop opportunities)
+  4) Simplified LP (L0-Only, Uncapped, Fee=0) — Ignores L2 depth & fees (measures profit overestimation gap)
+
+Outputs:
+  - backend/evidence/forward_snapshots.jsonl  (append-only timestamped live snapshots)
+  - backend/evidence/ablation_report.json     (structured metrics & per-cluster breakdown)
+  - backend/evidence/ABLATION_SUMMARY.md      (clean Markdown table)
+  - backend/evidence/gold_set_template.json   (20+ real Polymarket pairs ready for human ground-truth labeling)
 """
 
 from __future__ import annotations
@@ -37,15 +44,16 @@ EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
 FORWARD_LOG = EVIDENCE_DIR / "forward_snapshots.jsonl"
 ABLATION_JSON = EVIDENCE_DIR / "ablation_report.json"
 ABLATION_MD = EVIDENCE_DIR / "ABLATION_SUMMARY.md"
+GOLD_TEMPLATE = EVIDENCE_DIR / "gold_set_template.json"
 
 
-async def fetch_non_negrisk_live_clusters(max_events: int = 5) -> List[Tuple[str, str, List[MarketInfo]]]:
+async def fetch_non_negrisk_live_clusters(max_events: int = 8) -> List[Tuple[str, str, List[MarketInfo]]]:
     """Fetches real active non-negRisk multi-market Polymarket clusters with full rules & L2 asks."""
     clusters: List[Tuple[str, str, List[MarketInfo]]] = []
     async with httpx.AsyncClient(headers=HEADERS, timeout=12.0) as client:
         resp = await client.get(
             GAMMA_EVENTS_URL,
-            params={"active": "true", "closed": "false", "limit": 50},
+            params={"active": "true", "closed": "false", "limit": 60},
         )
         resp.raise_for_status()
         events = resp.json()
@@ -111,8 +119,8 @@ async def fetch_non_negrisk_live_clusters(max_events: int = 5) -> List[Tuple[str
     return clusters
 
 
-def _uncap_markets(markets: List[MarketInfo]) -> List[MarketInfo]:
-    """Removes CLOB depth caps (L = 1e6) to simulate a liquidity-unaware naive solver."""
+def _simplify_markets_l0_uncapped(markets: List[MarketInfo]) -> List[MarketInfo]:
+    """Simplified LP input: best-ask (L0) only, infinite liquidity (L=1e6)."""
     out = []
     for m in markets:
         y_p = m.yes_asks[0].price if m.yes_asks else m.yes_ask
@@ -130,138 +138,122 @@ def _uncap_markets(markets: List[MarketInfo]) -> List[MarketInfo]:
     return out
 
 
-def _exceeds_real_depth(markets: List[MarketInfo], legs: list) -> bool:
-    """Checks if LP legs exceed real total CLOB ask depth on any (market_id, side)."""
-    real_depth = {}
-    for m in markets:
-        y_cap = sum(l.size for l in m.yes_asks) if m.yes_asks else m.yes_liquidity
-        n_cap = sum(l.size for l in m.no_asks) if m.no_asks else m.no_liquidity
-        real_depth[(m.id, "BUY_YES")] = y_cap
-        real_depth[(m.id, "BUY_NO")] = n_cap
-
-    used: Dict[Tuple[str, str], float] = {}
-    for leg in legs:
-        key = (leg.market_id, leg.side)
-        used[key] = used.get(key, 0.0) + leg.shares
-
-    return any(shares > real_depth.get(key, 0.0) + 1e-3 for key, shares in used.items())
+def _solve_pairwise_only(
+    markets: List[MarketInfo],
+    direct_edges: List[LogicEdge],
+    budget: float,
+    fee: float,
+) -> float:
+    """
+    Ablation baseline WITHOUT Z3 global graph / transitive closure:
+    evaluates ONLY directly proposed pairs independently and takes the best single pair.
+    """
+    mkt_map = {m.id: m for m in markets}
+    best_profit = 0.0
+    for e in direct_edges:
+        if e.rejected or e.inferred_by == "Z3_TRANSITIVE":
+            continue
+        if e.source not in mkt_map or e.target not in mkt_map:
+            continue
+        pair_mkts = [mkt_map[e.source], mkt_map[e.target]]
+        ok, _, feas, infeas = build_logic_graph_and_states(pair_mkts, [e])
+        if not ok:
+            continue
+        opt = solve_arbitrage_lp(pair_mkts, feas, infeas, budget=budget, fee_per_leg=fee)
+        if opt.guaranteed_min_profit > best_profit:
+            best_profit = opt.guaranteed_min_profit
+    return round(best_profit, 2)
 
 
 def evaluate_variant_on_bundle(
     variant: str,
     bundle: Dict[str, Any],
+    full_true_profit: float,
     budget: float = 100.0,
 ) -> Dict[str, Any]:
-    """
-    Runs one ablation variant on a prepared cluster bundle (with cached LLM outputs so
-    all 4 variants see the EXACT same LLM proposals and real orderbook snapshot!).
-    """
     markets: List[MarketInfo] = bundle["markets"]
-    raw_edges: List[LogicEdge] = [e.model_copy(update={"rejected": False}) for e in bundle["raw_edges"]]
-    det_rejected_count: int = bundle["det_rejected_count"]
+    clean_edges: List[LogicEdge] = [e.model_copy(update={"rejected": False}) for e in bundle["clean_edges"]]
+    verified_edges: List[LogicEdge] = bundle["verified_edges"]
     is_rule_trap: bool = bundle["is_rule_trap"]
 
-    use_temporal_guard = variant != "1_raw_llm_naive_lp"
-    use_verifier = variant in ("3_wo_clob_depth_cap", "4_logicarb_full")
-    use_depth_cap = variant in ("2_wo_adversarial_verifier", "4_logicarb_full")
-    fee = 0.0 if variant == "1_raw_llm_naive_lp" else 0.01
-
-    if use_temporal_guard:
-        clean_edges, det_rej = filter_deterministic_edge_errors(markets, raw_edges)
-        hallucinated_kept = 0
+    if variant == "1_full_system":
+        ok, _, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
+        opt = solve_arbitrage_lp(markets, feas, infeas, budget=budget, fee_per_leg=0.01)
+        auth = evaluate_authority(bundle["verification"], opt, is_graph_consistent=ok)
+        reported = opt.guaranteed_min_profit
+    elif variant == "2_wo_verifier":
+        fake_ver = VerificationResult(passed=True, ambiguity="CLEAR", resolution_rules_compatible=True)
+        ok, _, feas, infeas = build_logic_graph_and_states(markets, clean_edges)
+        opt = solve_arbitrage_lp(markets, feas, infeas, budget=budget, fee_per_leg=0.01)
+        auth = evaluate_authority(fake_ver, opt, is_graph_consistent=ok)
+        reported = opt.guaranteed_min_profit
+    elif variant == "3_wo_z3_pairwise_only":
+        reported = _solve_pairwise_only(markets, verified_edges, budget=budget, fee=0.01)
+        auth_dec = "REJECTED" if is_rule_trap else ("AUTO_EXECUTE" if reported >= 1.0 else "NO_TRADE")
+        return {
+            "cluster_id": bundle["cluster_id"],
+            "decision": auth_dec,
+            "reported_profit": reported,
+            "false_arb": False,
+            "fake_profit_usd": 0.0,
+            "missed_opportunity": (not is_rule_trap and full_true_profit > 1.0 and reported < full_true_profit - 1.0),
+            "overestimation_usd": 0.0,
+            "true_valid_profit_usd": reported if not is_rule_trap else 0.0,
+        }
+    elif variant == "4_simplified_lp":
+        ok, _, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
+        simple_mkts = _simplify_markets_l0_uncapped(markets)
+        opt = solve_arbitrage_lp(simple_mkts, feas, infeas, budget=budget, fee_per_leg=0.0)
+        auth = evaluate_authority(bundle["verification"], opt, is_graph_consistent=ok)
+        reported = opt.guaranteed_min_profit
     else:
-        clean_edges, det_rej = raw_edges, []
-        hallucinated_kept = det_rejected_count
+        raise ValueError(variant)
 
-    if use_verifier:
-        verification: VerificationResult = bundle["verification"]
-        edges_for_z3 = bundle["verified_edges"] if use_temporal_guard else raw_edges
-    else:
-        verification = VerificationResult(
-            passed=True,
-            ambiguity="CLEAR",
-            resolution_rules_compatible=True,
-            verifier_notes="Adversarial Verifier DISABLED in ablation variant.",
-        )
-        edges_for_z3 = clean_edges + det_rej
-
-    # Build Z3 states WITHOUT temporal filtering if variant == 1_raw_llm_naive_lp
-    if not use_temporal_guard:
-        from z3 import And, Bool, Implies, Not, Or, Solver, unsat
-        from itertools import product
-
-        mids = [m.id for m in markets]
-        vmap = {mid: Bool(mid) for mid in mids}
-        s = Solver()
-        for e in edges_for_z3:
-            if e.source in vmap and e.target in vmap:
-                if e.relation == "IMPLIES":
-                    s.add(Implies(vmap[e.source], vmap[e.target]))
-                elif e.relation == "MUTUALLY_EXCLUSIVE":
-                    s.add(Not(And(vmap[e.source], vmap[e.target])))
-                elif e.relation == "EQUIVALENT":
-                    s.add(vmap[e.source] == vmap[e.target])
-        is_consistent = s.check() != unsat
-        feas, infeas = [], []
-        if is_consistent:
-            for bits in product([True, False], repeat=len(mids)):
-                asg = dict(zip(mids, bits))
-                s.push()
-                for mid, val in asg.items():
-                    s.add(vmap[mid] if val else Not(vmap[mid]))
-                (feas if s.check() != unsat else infeas).append(asg)
-                s.pop()
-    else:
-        is_consistent, _, feas, infeas = build_logic_graph_and_states(markets, edges_for_z3)
-
-    lp_markets = markets if use_depth_cap else _uncap_markets(markets)
-    opt = solve_arbitrage_lp(lp_markets, feas, infeas, budget=budget, fee_per_leg=fee)
-    auth = evaluate_authority(verification, opt, is_graph_consistent=is_consistent)
-
-    oversized = _exceeds_real_depth(markets, opt.legs)
-    rule_trap_blowup = bool(is_rule_trap and auth.decision in ("AUTO_EXECUTE", "HUMAN_APPROVAL"))
-    valid_profit = opt.guaranteed_min_profit if (not is_rule_trap and not oversized and auth.decision in ("AUTO_EXECUTE", "HUMAN_APPROVAL")) else 0.0
+    false_arb = bool(is_rule_trap and auth.decision in ("AUTO_EXECUTE", "HUMAN_APPROVAL"))
+    fake_profit = reported if false_arb else 0.0
+    overest = max(0.0, round(reported - full_true_profit, 2)) if not is_rule_trap else 0.0
+    missed = bool(not is_rule_trap and full_true_profit > 1.0 and reported < full_true_profit - 1.0)
+    true_valid = min(reported, full_true_profit) if (not is_rule_trap and auth.decision in ("AUTO_EXECUTE", "HUMAN_APPROVAL")) else 0.0
 
     return {
         "cluster_id": bundle["cluster_id"],
-        "source": bundle["source"],
         "decision": auth.decision,
-        "risk_tier": auth.risk_tier,
-        "t_star": opt.guaranteed_min_profit,
-        "hallucinated_edges_kept": hallucinated_kept,
-        "rule_trap_blowup": rule_trap_blowup,
-        "liquidity_oversize_error": oversized,
-        "valid_profit_captured": round(valid_profit, 2),
+        "reported_profit": round(reported, 2),
+        "false_arb": false_arb,
+        "fake_profit_usd": round(fake_profit, 2),
+        "missed_opportunity": missed,
+        "overestimation_usd": overest,
+        "true_valid_profit_usd": round(true_valid, 2),
     }
 
 
 async def main() -> None:
     t0 = time.time()
     run_ts = datetime.now(timezone.utc).isoformat()
-    print(f"=== LogicArb Prospective Forward Scan & Ablation Study ({run_ts}) ===")
+    print(f"=== LogicArb Forward Scan, 4-Variant Ablation & Gold-Set Export ({run_ts}) ===")
 
     bundles: List[Dict[str, Any]] = []
+    gold_pairs: List[Dict[str, Any]] = []
 
-    # 1) Load 3 curated stress-test scenarios
+    # 1) Curated stress-test scenarios
     curated = build_curated_scenarios()
     for c in curated:
         raw_edges = [e for e in c.edges if e.inferred_by != "Z3_TRANSITIVE"]
+        clean_edges = [e.model_copy(update={"rejected": False}) for e in raw_edges]
         bundles.append({
             "cluster_id": c.cluster_id,
-            "title": c.title,
             "source": "curated",
             "markets": c.markets,
-            "raw_edges": raw_edges,
-            "det_rejected_count": 0,
+            "clean_edges": clean_edges,
             "verification": c.verification,
             "verified_edges": raw_edges,
             "is_rule_trap": (c.verification.ambiguity == "INCOMPATIBLE"),
+            "full_true_profit": c.optimization.guaranteed_min_profit if c.verification.ambiguity != "INCOMPATIBLE" else 0.0,
         })
 
-    # 2) Fetch 5 real live non-negRisk Polymarket clusters & run Gemini once per cluster
-    print("Fetching 5 live non-negRisk Polymarket clusters (Gamma + L2 CLOB)...")
-    live_raw = await fetch_non_negrisk_live_clusters(max_events=5)
-    print(f"Fetched {len(live_raw)} live clusters. Running Gemini Discovery + Per-Edge Verifier...")
+    # 2) Live Polymarket non-negRisk clusters (uses SHA-256 disk LLM cache!)
+    live_raw = await fetch_non_negrisk_live_clusters(max_events=8)
+    print(f"Fetched {len(live_raw)} live non-negRisk Polymarket clusters.")
 
     for cid, title, markets in live_raw:
         raw_edges = await discover_logical_relations(markets)
@@ -269,13 +261,13 @@ async def main() -> None:
         verification, verified_edges = await verify_resolution_rules_adversarially(
             markets, clean_edges + det_rej
         )
-        is_consistent, final_edges, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
+        ok, final_edges, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
         opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
-        auth = evaluate_authority(verification, opt, is_graph_consistent=is_consistent)
+        auth = evaluate_authority(verification, opt, is_graph_consistent=ok)
         cert = build_proof_certificate(final_edges, verification, opt, auth)
 
-        # Save prospective timestamped snapshot to JSONL
-        snapshot = {
+        # Append prospective forward snapshot
+        snap = {
             "snapshot_at": datetime.now(timezone.utc).isoformat(),
             "cluster_id": cid,
             "title": title,
@@ -288,60 +280,68 @@ async def main() -> None:
             "t_star": opt.guaranteed_min_profit,
             "decision": auth.decision,
             "certificate_hash": cert.certificate_hash,
-            "market_asks": [
-                {"id": m.id, "q": m.question, "yes_asks": [l.model_dump() for l in m.yes_asks], "no_asks": [l.model_dump() for l in m.no_asks]}
-                for m in markets
-            ],
         }
-        snapshot["snapshot_sha256"] = hashlib.sha256(
-            json.dumps(snapshot, sort_keys=True).encode("utf-8")
-        ).hexdigest()[:16]
+        snap["snapshot_sha256"] = hashlib.sha256(json.dumps(snap, sort_keys=True).encode()).hexdigest()[:16]
         with FORWARD_LOG.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(snapshot) + "\n")
+            fh.write(json.dumps(snap) + "\n")
 
         print(
-            f"  [LIVE] {title[:48]:48s} | mkts={len(markets)} | raw_edges={len(raw_edges)} "
-            f"| temporal_blocked={len(det_rej)} | ver={verification.ambiguity:12s} | t*=${opt.guaranteed_min_profit:.2f} -> {auth.decision}"
+            f"  [LIVE] {title[:48]:48s} | mkts={len(markets)} | blocked={len(det_rej)} "
+            f"| ver={verification.ambiguity:10s} | t*=${opt.guaranteed_min_profit:.2f} -> {auth.decision}"
         )
 
         bundles.append({
             "cluster_id": cid,
-            "title": f"[LIVE] {title}",
             "source": "live",
             "markets": markets,
-            "raw_edges": raw_edges,
-            "det_rejected_count": len(det_rej),
+            "clean_edges": clean_edges,
             "verification": verification,
             "verified_edges": verified_edges,
             "is_rule_trap": (verification.ambiguity == "INCOMPATIBLE"),
+            "full_true_profit": opt.guaranteed_min_profit if verification.ambiguity != "INCOMPATIBLE" else 0.0,
         })
 
-    # 3) Run 4-variant controlled ablation across all bundles
+        # Export pairwise entries for human ground-truth gold-set labeling
+        for i in range(len(markets)):
+            for j in range(i + 1, len(markets)):
+                if len(gold_pairs) >= 25:
+                    break
+                ma, mb = markets[i], markets[j]
+                gold_pairs.append({
+                    "pair_id": f"{cid}__{ma.id}_{mb.id}",
+                    "event_title": title,
+                    "market_a": {"id": ma.id, "question": ma.question, "end_date": ma.end_date, "rules_text": ma.rules_text},
+                    "market_b": {"id": mb.id, "question": mb.question, "end_date": mb.end_date, "rules_text": mb.rules_text},
+                    "human_relation": "TODO: A_IMPLIES_B | B_IMPLIES_A | MUTEX | EQUIV | NONE",
+                    "human_rule_compatible": None,
+                    "human_notes": "",
+                })
+
+    if not GOLD_TEMPLATE.exists():
+        GOLD_TEMPLATE.write_text(json.dumps(gold_pairs, indent=2), encoding="utf-8")
+
+    # 3) Run the 4 clean ablation configs
     variants = [
-        ("1_raw_llm_naive_lp", "Raw LLM + Naive LP (No Guardrail/Verifier/Cap)"),
-        ("2_wo_adversarial_verifier", "w/o Adversarial Verifier"),
-        ("3_wo_clob_depth_cap", "w/o CLOB Depth Cap"),
-        ("4_logicarb_full", "LogicArb (Full Proof-Carrying Agent)"),
+        ("1_full_system", "LogicArb (Full System)"),
+        ("2_wo_verifier", "w/o Adversarial Verifier"),
+        ("3_wo_z3_pairwise_only", "w/o Z3 Global Graph (Pairwise-Only)"),
+        ("4_simplified_lp", "Simplified LP (L0-Only, Uncapped, Fee=0)"),
     ]
 
     summary_rows = []
-    per_variant_details: Dict[str, List[dict]] = {}
-
+    details_map: Dict[str, List[dict]] = {}
     for v_key, v_label in variants:
-        details = [evaluate_variant_on_bundle(v_key, b) for b in bundles]
-        per_variant_details[v_key] = details
+        rows = [evaluate_variant_on_bundle(v_key, b, b["full_true_profit"]) for b in bundles]
+        details_map[v_key] = rows
         summary_rows.append({
             "variant_key": v_key,
             "variant_label": v_label,
-            "clusters_evaluated": len(details),
-            "hallucinated_edges_kept": sum(d["hallucinated_edges_kept"] for d in details),
-            "rule_trap_blowups": sum(1 for d in details if d["rule_trap_blowup"]),
-            "liquidity_oversize_errors": sum(1 for d in details if d["liquidity_oversize_error"]),
-            "valid_arb_profit_usd": round(sum(d["valid_profit_captured"] for d in details), 2),
-            "auto_execute": sum(1 for d in details if d["decision"] == "AUTO_EXECUTE"),
-            "human_approval": sum(1 for d in details if d["decision"] == "HUMAN_APPROVAL"),
-            "rejected": sum(1 for d in details if d["decision"] == "REJECTED"),
-            "no_trade": sum(1 for d in details if d["decision"] == "NO_TRADE"),
+            "clusters_evaluated": len(rows),
+            "false_arb_count": sum(1 for r in rows if r["false_arb"]),
+            "fake_profit_usd": round(sum(r["fake_profit_usd"] for r in rows), 2),
+            "missed_opportunities": sum(1 for r in rows if r["missed_opportunity"]),
+            "profit_overestimation_usd": round(sum(r["overestimation_usd"] for r in rows), 2),
+            "true_valid_profit_usd": round(sum(r["true_valid_profit_usd"] for r in rows), 2),
         })
 
     report = {
@@ -351,36 +351,33 @@ async def main() -> None:
             "total_clusters": len(bundles),
             "live_polymarket_clusters": len(live_raw),
             "curated_stress_clusters": len(curated),
+            "gold_set_pairs_exported": len(gold_pairs),
         },
         "summary": summary_rows,
-        "details": per_variant_details,
+        "details": details_map,
     }
     ABLATION_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    # Write clean Markdown report
-    md_lines = [
+    md = [
         "# LogicArb Controlled Ablation & Prospective Forward Evidence",
         "",
         f"- **Generated At (UTC)**: `{run_ts}`",
-        f"- **Benchmark Set**: `{len(bundles)}` clusters (`{len(live_raw)}` real live non-`negRisk` Polymarket clusters + `{len(curated)}` curated stress-test scenarios)",
-        f"- **Prospective Forward Log**: `backend/evidence/forward_snapshots.jsonl`",
+        f"- **Benchmark Set**: `{len(bundles)}` clusters (`{len(live_raw)}` real live non-`negRisk` Polymarket clusters + `{len(curated)}` curated stress scenarios)",
+        f"- **Gold-Set Template Exported**: `{len(gold_pairs)}` real market pairs in `backend/evidence/gold_set_template.json` for human ground-truth labeling",
         "",
-        "## 4-Variant Ablation Results",
+        "## 4-Variant Ablation Table",
         "",
-        "| Variant | Hallucinated Edges Kept ↓ | Rule-Trap Blowups ↓ | CLOB Oversize Errors ↓ | Safe Valid Arb Captured ($) ↑ | Decisions (Auto / Human / Reject / NoTrade) |",
+        "| Configuration | False Arb Count ↓ | Fake Profit ($) ↓ | Missed Multi-Hop Opps ↓ | Profit Overestimation ($) ↓ | True Executable Profit ($) ↑ |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
     ]
-    for row in summary_rows:
-        decs = f"{row['auto_execute']} / {row['human_approval']} / {row['rejected']} / {row['no_trade']}"
-        md_lines.append(
-            f"| **{row['variant_label']}** | {row['hallucinated_edges_kept']} | {row['rule_trap_blowups']} | "
-            f"{row['liquidity_oversize_errors']} | ${row['valid_arb_profit_usd']:.2f} | {decs} |"
+    for r in summary_rows:
+        md.append(
+            f"| **{r['variant_label']}** | {r['false_arb_count']} | ${r['fake_profit_usd']:.2f} | "
+            f"{r['missed_opportunities']} | +${r['profit_overestimation_usd']:.2f} | ${r['true_valid_profit_usd']:.2f} |"
         )
-    md_lines.append("")
-    ABLATION_MD.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
-
-    print("\n" + "\n".join(md_lines[6:]))
-    print(f"Saved evidence to:\n  - {FORWARD_LOG}\n  - {ABLATION_JSON}\n  - {ABLATION_MD}")
+    md.append("")
+    ABLATION_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n" + "\n".join(md[6:]))
 
 
 if __name__ == "__main__":

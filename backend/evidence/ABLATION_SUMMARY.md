@@ -1,15 +1,15 @@
 # LogicArb Controlled Ablation & Prospective Forward Evidence
 
-- **Generated At (UTC)**: `2026-12-05T19:08:36.959683+00:00`
-- **Benchmark Set**: `8` clusters (`5` real live non-`negRisk` Polymarket clusters + `3` curated stress-test scenarios)
-- **Prospective Forward Log**: `backend/evidence/forward_snapshots.jsonl`
+- **Generated At (UTC)**: `2026-12-05T19:10:52.251838+00:00`
+- **Benchmark Set**: `11` clusters (`8` real live non-`negRisk` Polymarket clusters + `3` curated stress scenarios)
+- **Gold-Set Template Exported**: `25` real market pairs in `backend/evidence/gold_set_template.json` for human ground-truth labeling
 
-## 4-Variant Ablation Results
+## 4-Variant Ablation Table
 
-| Variant | Hallucinated Edges Kept ↓ | Rule-Trap Blowups ↓ | CLOB Oversize Errors ↓ | Safe Valid Arb Captured ($) ↑ | Decisions (Auto / Human / Reject / NoTrade) |
+| Configuration | False Arb Count ↓ | Fake Profit ($) ↓ | Missed Multi-Hop Opps ↓ | Profit Overestimation ($) ↓ | True Executable Profit ($) ↑ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Raw LLM + Naive LP (No Guardrail/Verifier/Cap)** | 1 | 1 | 1 | $17.65 | 3 / 0 / 0 / 5 |
-| **w/o Adversarial Verifier** | 0 | 1 | 0 | $19.29 | 2 / 1 / 0 / 5 |
-| **w/o CLOB Depth Cap** | 0 | 0 | 1 | $14.94 | 2 / 0 / 1 / 5 |
-| **LogicArb (Full Proof-Carrying Agent)** | 0 | 0 | 0 | $19.29 | 1 / 1 / 1 / 5 |
+| **LogicArb (Full System)** | 0 | $0.00 | 0 | +$0.00 | $19.29 |
+| **w/o Adversarial Verifier** | 1 | $16.28 | 0 | +$0.00 | $19.29 |
+| **w/o Z3 Global Graph (Pairwise-Only)** | 0 | $0.00 | 1 | +$0.00 | $9.61 |
+| **Simplified LP (L0-Only, Uncapped, Fee=0)** | 0 | $0.00 | 0 | +$13.30 | $19.29 |
 

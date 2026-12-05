@@ -138,6 +138,7 @@ class PaperTradeRecord(BaseModel):
     timestamp: str
     cluster_id: str
     title: str
+    source: Literal["live", "curated", "sandbox"] = "curated"
     decision: str
     risk_tier: str
     guaranteed_min_profit: float

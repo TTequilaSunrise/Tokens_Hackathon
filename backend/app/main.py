@@ -232,8 +232,8 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
 
 @app.get("/api/audit-log")
 @app.get("/api/ledger")
-async def get_audit_log() -> Dict[str, List[PaperTradeRecord]]:
-    return {"records": ledger.list_records()}
+async def get_audit_log(source: str | None = None) -> Dict[str, List[PaperTradeRecord]]:
+    return {"records": ledger.list_records(source=source)}
 
 
 @app.post("/api/approve/{cluster_id}")

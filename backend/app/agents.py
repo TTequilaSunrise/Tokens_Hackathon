@@ -33,13 +33,45 @@ def _load_dotenv() -> None:
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-async def _call_gemini_json(system_prompt: str, user_prompt: str) -> dict:
+CACHE_PATH = Path(__file__).resolve().parents[1] / "cache" / "llm_cache.json"
+
+
+def _read_llm_cache() -> dict:
+    if not CACHE_PATH.exists():
+        return {}
+    try:
+        return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _write_llm_cache(cache: dict) -> None:
+    try:
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_PATH.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+async def _call_gemini_json(system_prompt: str, user_prompt: str, use_cache: bool = True) -> dict:
+    import asyncio
+    import hashlib
+
     _load_dotenv()
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    cache_key = hashlib.sha256(
+        json.dumps({"model": model, "sys": system_prompt, "usr": user_prompt}, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    if use_cache:
+        cache = _read_llm_cache()
+        if cache_key in cache:
+            return cache[cache_key]
+
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     payload = {
         "model": model,
         "temperature": 0.0,
@@ -54,8 +86,6 @@ async def _call_gemini_json(system_prompt: str, user_prompt: str) -> dict:
         "Authorization": f"Bearer {api_key}",
     }
 
-    import asyncio
-
     last_exc: Exception | None = None
     async with httpx.AsyncClient(timeout=30.0) as client:
         for attempt in range(3):
@@ -67,7 +97,12 @@ async def _call_gemini_json(system_prompt: str, user_prompt: str) -> dict:
                 resp.raise_for_status()
                 data = resp.json()
                 raw = data["choices"][0]["message"]["content"]
-                return json.loads(raw)
+                parsed = json.loads(raw)
+                if use_cache:
+                    cache = _read_llm_cache()
+                    cache[cache_key] = parsed
+                    _write_llm_cache(cache)
+                return parsed
             except Exception as exc:
                 last_exc = exc
                 if attempt < 2:
