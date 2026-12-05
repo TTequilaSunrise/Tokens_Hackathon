@@ -1,0 +1,1107 @@
+{
+  "timestamp": "2026-12-05T22:42:01.922085+00:00",
+  "total_pairs": 46,
+  "elapsed_sec": 178.07,
+  "accuracy_pct": 84.8,
+  "precision_pct": 96.2,
+  "recall_pct": 80.6,
+  "f1_pct": 87.7,
+  "counts": {
+    "tp": 25,
+    "fp": 1,
+    "fn": 6,
+    "tn": 14
+  },
+  "per_category": {
+    "PRICE_THRESHOLD": {
+      "total": 9,
+      "correct": 9,
+      "fp": 0,
+      "fn": 0,
+      "wrong_type": 0,
+      "accuracy_pct": 100.0
+    },
+    "MUTUALLY_EXCLUSIVE": {
+      "total": 10,
+      "correct": 9,
+      "fp": 0,
+      "fn": 1,
+      "wrong_type": 0,
+      "accuracy_pct": 90.0
+    },
+    "SPORTS_STRUCTURAL": {
+      "total": 10,
+      "correct": 9,
+      "fp": 0,
+      "fn": 1,
+      "wrong_type": 0,
+      "accuracy_pct": 90.0
+    },
+    "CROSS_EVENT_SEMANTIC": {
+      "total": 7,
+      "correct": 3,
+      "fp": 0,
+      "fn": 4,
+      "wrong_type": 0,
+      "accuracy_pct": 42.9
+    },
+    "HARD_NEGATIVE_CORRELATED": {
+      "total": 8,
+      "correct": 8,
+      "fp": 0,
+      "fn": 0,
+      "wrong_type": 0,
+      "accuracy_pct": 100.0
+    },
+    "RULE_TRAP": {
+      "total": 2,
+      "correct": 1,
+      "fp": 1,
+      "fn": 0,
+      "wrong_type": 0,
+      "accuracy_pct": 50.0
+    }
+  },
+  "errors": [
+    {
+      "pair_id": 13,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "q_b": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [],
+      "det_drops": [],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 1.4
+    },
+    {
+      "pair_id": 22,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: SC Braga (-1.5)",
+      "q_b": "Spread: FC Arouca (-1.5)",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:COMPLEMENTARY"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:COMPLEMENTARY"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 2044.5
+    },
+    {
+      "pair_id": 33,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Bitcoin dip to $40,000 in December?",
+      "q_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 974.8
+    },
+    {
+      "pair_id": 34,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Bitcoin reach $100,000 in December?",
+      "q_b": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 5933.1
+    },
+    {
+      "pair_id": 35,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Ethereum reach $3,000 in December?",
+      "q_b": "Will Ethereum reach $3,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 817.0
+    },
+    {
+      "pair_id": 36,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Ethereum dip to $700 in December?",
+      "q_b": "Will Ethereum dip to $700 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 728.2
+    },
+    {
+      "pair_id": 45,
+      "category": "RULE_TRAP",
+      "q_a": "Will Gavin Newsom win the 2028 US Presidential Election?",
+      "q_b": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+      "expected": "RULE_TRAP",
+      "expected_norm": "NONE",
+      "predicted": "IMPLIES",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "AMBIGUOUS",
+      "verifier_counterexample": null,
+      "latency_ms": 1870.6
+    }
+  ],
+  "all_results": [
+    {
+      "pair_id": 1,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin reach $200,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin reach $150,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 3.1
+    },
+    {
+      "pair_id": 2,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin reach $150,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.8
+    },
+    {
+      "pair_id": 3,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin dip to $15,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin dip to $30,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.9
+    },
+    {
+      "pair_id": 4,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Ethereum reach $5,000 by December 31, 2026?",
+      "q_b": "Will Ethereum reach $4,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.8
+    },
+    {
+      "pair_id": 5,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin reach $200,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.9
+    },
+    {
+      "pair_id": 6,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin dip to $15,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.8
+    },
+    {
+      "pair_id": 7,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin dip to $25,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.9
+    },
+    {
+      "pair_id": 8,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Ethereum reach $4,000 by December 31, 2026?",
+      "q_b": "Will Ethereum reach $5,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.7
+    },
+    {
+      "pair_id": 9,
+      "category": "PRICE_THRESHOLD",
+      "q_a": "Will Bitcoin reach $95,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [],
+      "det_drops": [],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 0.8
+    },
+    {
+      "pair_id": 10,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+      "q_b": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "INCOMPATIBLE",
+      "verifier_counterexample": "m1 and m2 are identical markets referencing the exact same question ('Will the Fed increase interest rates by 25 bps after the December 2026 meeting?'). Therefore, m1 is 'Will increase by 25 bps' and m2 is also 'Will increase by 25 bps'. They cannot be mutually exclusive because they represent the exact same event.",
+      "latency_ms": 2.0
+    },
+    {
+      "pair_id": 11,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+      "q_b": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.9
+    },
+    {
+      "pair_id": 12,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+      "q_b": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 2015.8
+    },
+    {
+      "pair_id": 13,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "q_b": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [],
+      "det_drops": [],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 1.4
+    },
+    {
+      "pair_id": 14,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will Karim Bouamrane win the 2027 French presidential election?",
+      "q_b": "Will Marine Tondelier win the 2027 French presidential election?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 2.0
+    },
+    {
+      "pair_id": 15,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will Carole Delga win the 2027 French presidential election?",
+      "q_b": "Will François Bayrou win the 2027 French presidential election?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.9
+    },
+    {
+      "pair_id": 16,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will Greg Abbott win the 2028 US Presidential Election?",
+      "q_b": "Will Tim Walz win the 2028 US Presidential Election?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.8
+    },
+    {
+      "pair_id": 17,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will LeBron James win the 2028 US Presidential Election?",
+      "q_b": "Will Eric Trump win the 2028 US Presidential Election?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1.8
+    },
+    {
+      "pair_id": 18,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will Hillary Clinton win the 2028 Democratic presidential nomination?",
+      "q_b": "Will Oprah Winfrey win the 2028 Democratic presidential nomination?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 901.7
+    },
+    {
+      "pair_id": 19,
+      "category": "MUTUALLY_EXCLUSIVE",
+      "q_a": "Will Phil Murphy win the 2028 Democratic presidential nomination?",
+      "q_b": "Will Kim Kardashian win the 2028 Democratic presidential nomination?",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 917.7
+    },
+    {
+      "pair_id": 20,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: SC Braga (-2.5)",
+      "q_b": "Spread: SC Braga (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 935.5
+    },
+    {
+      "pair_id": 21,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: FC Arouca (-2.5)",
+      "q_b": "Spread: FC Arouca (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1659.3
+    },
+    {
+      "pair_id": 22,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: SC Braga (-1.5)",
+      "q_b": "Spread: FC Arouca (-1.5)",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:COMPLEMENTARY"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:COMPLEMENTARY"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 2044.5
+    },
+    {
+      "pair_id": 23,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: Hannover 96 (-2.5)",
+      "q_b": "Spread: Hannover 96 (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1633.5
+    },
+    {
+      "pair_id": 24,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: Hertha BSC (-2.5)",
+      "q_b": "Spread: Hertha BSC (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1849.1
+    },
+    {
+      "pair_id": 25,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: Hannover 96 (-1.5)",
+      "q_b": "Spread: Hertha BSC (-1.5)",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1891.8
+    },
+    {
+      "pair_id": 26,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: NK Slaven Belupo (-2.5)",
+      "q_b": "Spread: NK Slaven Belupo (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1659.6
+    },
+    {
+      "pair_id": 27,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: HNK Hajduk Split (-2.5)",
+      "q_b": "Spread: HNK Hajduk Split (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1714.1
+    },
+    {
+      "pair_id": 28,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: NK Slaven Belupo (-1.5)",
+      "q_b": "Spread: HNK Hajduk Split (-1.5)",
+      "expected": "MUTUALLY_EXCLUSIVE",
+      "expected_norm": "MUTUALLY_EXCLUSIVE",
+      "predicted": "MUTUALLY_EXCLUSIVE",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:MUTUALLY_EXCLUSIVE"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1900.6
+    },
+    {
+      "pair_id": 29,
+      "category": "SPORTS_STRUCTURAL",
+      "q_a": "Spread: NK Rudeš (-2.5)",
+      "q_b": "Spread: NK Rudeš (-1.5)",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1708.9
+    },
+    {
+      "pair_id": 30,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "q_b": "Another Fed rate hike in 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1878.4
+    },
+    {
+      "pair_id": 31,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+      "q_b": "Another Fed rate hike in 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1855.2
+    },
+    {
+      "pair_id": 32,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Bitcoin dip to $35,000 in December?",
+      "q_b": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "IMPLIES",
+      "correct": true,
+      "raw_edges": [
+        "m1->m2:EQUIVALENT",
+        "m2->m1:EQUIVALENT"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:EQUIVALENT",
+        "m2->m1:EQUIVALENT"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 2110.5
+    },
+    {
+      "pair_id": 33,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Bitcoin dip to $40,000 in December?",
+      "q_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 974.8
+    },
+    {
+      "pair_id": 34,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Bitcoin reach $100,000 in December?",
+      "q_b": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 5933.1
+    },
+    {
+      "pair_id": 35,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Ethereum reach $3,000 in December?",
+      "q_b": "Will Ethereum reach $3,000 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 817.0
+    },
+    {
+      "pair_id": 36,
+      "category": "CROSS_EVENT_SEMANTIC",
+      "q_a": "Will Ethereum dip to $700 in December?",
+      "q_b": "Will Ethereum dip to $700 by December 31, 2026?",
+      "expected": "IMPLIES",
+      "expected_norm": "IMPLIES",
+      "predicted": "NONE",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [
+        "m1->m2:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 728.2
+    },
+    {
+      "pair_id": 37,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+      "q_b": "Will Bitcoin dip to $35,000 in December?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [
+        "m2->m1:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 753.4
+    },
+    {
+      "pair_id": 38,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will Ethereum reach $3,000 by December 31, 2026?",
+      "q_b": "Will Ethereum reach $3,000 in December?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [
+        "m2->m1:IMPLIES"
+      ],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 749.2
+    },
+    {
+      "pair_id": 39,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+      "q_b": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [],
+      "det_drops": [],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 747.3
+    },
+    {
+      "pair_id": 40,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Another Fed rate hike in 2026?",
+      "q_b": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1989.0
+    },
+    {
+      "pair_id": 41,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "q_b": "Will Ethereum reach $4,000 by December 31, 2026?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [],
+      "det_drops": [],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 443.6
+    },
+    {
+      "pair_id": 42,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+      "q_b": "Will Bitcoin dip to $35,000 in December?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [],
+      "det_drops": [],
+      "surviving_edges": [],
+      "verifier_ambiguity": "NONE",
+      "verifier_counterexample": "",
+      "latency_ms": 445.3
+    },
+    {
+      "pair_id": 43,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+      "q_b": "Will Gavin Newsom win the 2028 US Presidential Election?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "AMBIGUOUS",
+      "verifier_counterexample": null,
+      "latency_ms": 1739.4
+    },
+    {
+      "pair_id": 44,
+      "category": "HARD_NEGATIVE_CORRELATED",
+      "q_a": "Will Alexandria Ocasio-Cortez win the 2028 Democratic presidential nomination?",
+      "q_b": "Will Alexandria Ocasio-Cortez win the 2028 US Presidential Election?",
+      "expected": "NONE",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "AMBIGUOUS",
+      "verifier_counterexample": null,
+      "latency_ms": 1646.1
+    },
+    {
+      "pair_id": 45,
+      "category": "RULE_TRAP",
+      "q_a": "Will Gavin Newsom win the 2028 US Presidential Election?",
+      "q_b": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+      "expected": "RULE_TRAP",
+      "expected_norm": "NONE",
+      "predicted": "IMPLIES",
+      "correct": false,
+      "raw_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m1->m2:IMPLIES"
+      ],
+      "verifier_ambiguity": "AMBIGUOUS",
+      "verifier_counterexample": null,
+      "latency_ms": 1870.6
+    },
+    {
+      "pair_id": 46,
+      "category": "RULE_TRAP",
+      "q_a": "Will Bitcoin reach $50,000 November 30-December 6?",
+      "q_b": "Will Bitcoin reach $50,000 on December 5?",
+      "expected": "RULE_TRAP",
+      "expected_norm": "NONE",
+      "predicted": "NONE",
+      "correct": true,
+      "raw_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "det_drops": [],
+      "surviving_edges": [
+        "m2->m1:IMPLIES"
+      ],
+      "verifier_ambiguity": "CLEAR",
+      "verifier_counterexample": null,
+      "latency_ms": 1885.5
+    }
+  ]
+}
