@@ -1,0 +1,425 @@
+{
+  "generated_at": "2026-12-05T19:08:36.959683+00:00",
+  "elapsed_seconds": 18.53,
+  "dataset": {
+    "total_clusters": 8,
+    "live_polymarket_clusters": 5,
+    "curated_stress_clusters": 3
+  },
+  "summary": [
+    {
+      "variant_key": "1_raw_llm_naive_lp",
+      "variant_label": "Raw LLM + Naive LP (No Guardrail/Verifier/Cap)",
+      "clusters_evaluated": 8,
+      "hallucinated_edges_kept": 1,
+      "rule_trap_blowups": 1,
+      "liquidity_oversize_errors": 1,
+      "valid_arb_profit_usd": 17.65,
+      "auto_execute": 3,
+      "human_approval": 0,
+      "rejected": 0,
+      "no_trade": 5
+    },
+    {
+      "variant_key": "2_wo_adversarial_verifier",
+      "variant_label": "w/o Adversarial Verifier",
+      "clusters_evaluated": 8,
+      "hallucinated_edges_kept": 0,
+      "rule_trap_blowups": 1,
+      "liquidity_oversize_errors": 0,
+      "valid_arb_profit_usd": 19.29,
+      "auto_execute": 2,
+      "human_approval": 1,
+      "rejected": 0,
+      "no_trade": 5
+    },
+    {
+      "variant_key": "3_wo_clob_depth_cap",
+      "variant_label": "w/o CLOB Depth Cap",
+      "clusters_evaluated": 8,
+      "hallucinated_edges_kept": 0,
+      "rule_trap_blowups": 0,
+      "liquidity_oversize_errors": 1,
+      "valid_arb_profit_usd": 14.94,
+      "auto_execute": 2,
+      "human_approval": 0,
+      "rejected": 1,
+      "no_trade": 5
+    },
+    {
+      "variant_key": "4_logicarb_full",
+      "variant_label": "LogicArb (Full Proof-Carrying Agent)",
+      "clusters_evaluated": 8,
+      "hallucinated_edges_kept": 0,
+      "rule_trap_blowups": 0,
+      "liquidity_oversize_errors": 0,
+      "valid_arb_profit_usd": 19.29,
+      "auto_execute": 1,
+      "human_approval": 1,
+      "rejected": 1,
+      "no_trade": 5
+    }
+  ],
+  "details": {
+    "1_raw_llm_naive_lp": [
+      {
+        "cluster_id": "curated_temporal_transitive",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 17.65,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 17.65
+      },
+      {
+        "cluster_id": "curated_adversarial_trap",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 19.05,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": true,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "curated_mutual_exclusion_thin_book",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 14.94,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": true,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "kraken-ipo-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 1,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "uk-election-called-by",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-election-called-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "will-any-country-leave-nato-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      }
+    ],
+    "2_wo_adversarial_verifier": [
+      {
+        "cluster_id": "curated_temporal_transitive",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 14.94,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 14.94
+      },
+      {
+        "cluster_id": "curated_adversarial_trap",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 16.28,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": true,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "curated_mutual_exclusion_thin_book",
+        "source": "curated",
+        "decision": "HUMAN_APPROVAL",
+        "risk_tier": "MEDIUM",
+        "t_star": 4.35,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 4.35
+      },
+      {
+        "cluster_id": "kraken-ipo-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "uk-election-called-by",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-election-called-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "will-any-country-leave-nato-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      }
+    ],
+    "3_wo_clob_depth_cap": [
+      {
+        "cluster_id": "curated_temporal_transitive",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 14.94,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 14.94
+      },
+      {
+        "cluster_id": "curated_adversarial_trap",
+        "source": "curated",
+        "decision": "REJECTED",
+        "risk_tier": "HIGH",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "curated_mutual_exclusion_thin_book",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 12.36,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": true,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "kraken-ipo-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "uk-election-called-by",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-election-called-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "will-any-country-leave-nato-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      }
+    ],
+    "4_logicarb_full": [
+      {
+        "cluster_id": "curated_temporal_transitive",
+        "source": "curated",
+        "decision": "AUTO_EXECUTE",
+        "risk_tier": "LOW",
+        "t_star": 14.94,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 14.94
+      },
+      {
+        "cluster_id": "curated_adversarial_trap",
+        "source": "curated",
+        "decision": "REJECTED",
+        "risk_tier": "HIGH",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "curated_mutual_exclusion_thin_book",
+        "source": "curated",
+        "decision": "HUMAN_APPROVAL",
+        "risk_tier": "MEDIUM",
+        "t_star": 4.35,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 4.35
+      },
+      {
+        "cluster_id": "kraken-ipo-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "uk-election-called-by",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-recognizes-russian-sovereignty-over-ukrainian-territory-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "ukraine-election-called-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      },
+      {
+        "cluster_id": "will-any-country-leave-nato-in-2025",
+        "source": "live",
+        "decision": "NO_TRADE",
+        "risk_tier": "LOW",
+        "t_star": 0.0,
+        "hallucinated_edges_kept": 0,
+        "rule_trap_blowup": false,
+        "liquidity_oversize_error": false,
+        "valid_profit_captured": 0.0
+      }
+    ]
+  }
+}

@@ -259,3 +259,16 @@ async def reject_trade(cluster_id: str) -> PaperTradeRecord:
     if not target:
         raise HTTPException(status_code=404, detail=f"Cluster '{cluster_id}' not found.")
     return ledger.record_cluster_action(target, approved_by="HUMAN_REJECT", override_decision="HUMAN_REJECTED")
+
+
+@app.get("/api/ablation")
+async def get_ablation_report() -> dict:
+    """Returns the latest controlled ablation benchmark report from backend/evidence/."""
+    import json
+    from pathlib import Path
+
+    report_path = Path(__file__).resolve().parents[1] / "evidence" / "ablation_report.json"
+    if not report_path.exists():
+        raise HTTPException(status_code=404, detail="Ablation report not generated yet. Run python3 backend/run_ablation.py")
+    return json.loads(report_path.read_text(encoding="utf-8"))
+

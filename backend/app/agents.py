@@ -54,12 +54,27 @@ async def _call_gemini_json(system_prompt: str, user_prompt: str) -> dict:
         "Authorization": f"Bearer {api_key}",
     }
 
-    async with httpx.AsyncClient(timeout=25.0) as client:
-        resp = await client.post(GEMINI_OPENAI_URL, headers=headers, json=payload)
-        resp.raise_for_status()
-        data = resp.json()
-        raw = data["choices"][0]["message"]["content"]
-        return json.loads(raw)
+    import asyncio
+
+    last_exc: Exception | None = None
+    async with httpx.AsyncClient(timeout=30.0) as client:
+        for attempt in range(3):
+            try:
+                resp = await client.post(GEMINI_OPENAI_URL, headers=headers, json=payload)
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                    await asyncio.sleep(1.5 * (attempt + 1))
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                raw = data["choices"][0]["message"]["content"]
+                return json.loads(raw)
+            except Exception as exc:
+                last_exc = exc
+                if attempt < 2:
+                    await asyncio.sleep(1.5 * (attempt + 1))
+                else:
+                    raise last_exc
+    raise RuntimeError(f"Gemini request failed: {last_exc}")
 
 
 async def discover_logical_relations(markets: List[MarketInfo]) -> List[LogicEdge]:
