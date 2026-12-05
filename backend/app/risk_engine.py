@@ -122,10 +122,12 @@ def build_proof_certificate(
         "Worst-case guarantee is conditional on verified resolution rules & simultaneous leg fills.",
     ]
     if optimization.capital_lock_days:
-        assumptions.append(
-            f"Capital Lock Horizon: ~{optimization.capital_lock_days} days "
-            f"(est. {optimization.annualized_roi_pct:.1f}% annualized ROI)"
+        ann_str = (
+            f" (est. {optimization.annualized_roi_pct:.1f}% annualized ROI)"
+            if optimization.annualized_roi_pct is not None
+            else ""
         )
+        assumptions.append(f"Capital Lock Horizon: ~{optimization.capital_lock_days} days{ann_str}")
 
     payload_for_hash = {
         "constraints": constraints,

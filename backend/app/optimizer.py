@@ -186,7 +186,7 @@ def solve_arbitrage_lp(
         )
 
     roi_pct = (t_opt / total_cost * 100.0) if total_cost > 1e-6 else 0.0
-    ann_roi = round(roi_pct * (365.0 / lock_days), 2) if (lock_days and roi_pct > 0) else 0.0
+    ann_roi = round(roi_pct * (365.0 / lock_days), 2) if (lock_days and lock_days >= 7 and roi_pct > 0) else None
 
     return OptimizationResult(
         budget=round(budget, 2),

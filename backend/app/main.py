@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .agents import discover_logical_relations, verify_resolution_rules_adversarially
 from .curated_scenarios import build_curated_scenarios
-from .logic_graph import build_logic_graph_and_states
+from .logic_graph import build_logic_graph_and_states, filter_deterministic_edge_errors
 from .optimizer import solve_arbitrage_lp
 from .polymarket import fetch_live_event_clusters
 from .risk_engine import PaperTradingLedger, build_proof_certificate, evaluate_authority
@@ -78,35 +78,29 @@ async def scan_live_polymarket(
     results: List[OpportunityCluster] = []
 
     for cluster_id, title, markets in raw_clusters:
-        edges = await discover_logical_relations(markets)
-        verification = await verify_resolution_rules_adversarially(markets, edges)
+        raw_edges = await discover_logical_relations(markets)
+        clean_edges, det_rejected = filter_deterministic_edge_errors(markets, raw_edges)
+        verification, verified_edges = await verify_resolution_rules_adversarially(
+            markets, clean_edges + det_rejected
+        )
 
-        if verification.ambiguity == "INCOMPATIBLE":
-            # Compute unverified headline profit before deleting broken edges
-            _, aug_unverified, u_feas, u_infeas = build_logic_graph_and_states(markets, edges)
+        # Compute unverified headline profit if any edge was deleted by Verifier
+        unverified_profit = None
+        if any(e.rejected for e in verified_edges):
+            _, _, u_feas, u_infeas = build_logic_graph_and_states(markets, clean_edges)
             naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=budget, fee_per_leg=fee_per_leg)
-            for e in aug_unverified:
-                e.rejected = True
-            # Re-solve with broken edges removed
-            is_consistent, _, feas, infeas = build_logic_graph_and_states(markets, [])
-            optimization = solve_arbitrage_lp(
-                markets=markets,
-                feasible_states=feas,
-                infeasible_states=infeas,
-                budget=budget,
-                fee_per_leg=fee_per_leg,
-                unverified_headline_profit=naive_opt.guaranteed_min_profit,
-            )
-            final_edges = aug_unverified
-        else:
-            is_consistent, final_edges, feas, infeas = build_logic_graph_and_states(markets, edges)
-            optimization = solve_arbitrage_lp(
-                markets=markets,
-                feasible_states=feas,
-                infeasible_states=infeas,
-                budget=budget,
-                fee_per_leg=fee_per_leg,
-            )
+            if naive_opt.guaranteed_min_profit > 0:
+                unverified_profit = naive_opt.guaranteed_min_profit
+
+        is_consistent, final_edges, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
+        optimization = solve_arbitrage_lp(
+            markets=markets,
+            feasible_states=feas,
+            infeasible_states=infeas,
+            budget=budget,
+            fee_per_leg=fee_per_leg,
+            unverified_headline_profit=unverified_profit,
+        )
 
         authority = evaluate_authority(
             verification=verification,
@@ -173,9 +167,7 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
         )
     ]
 
-    # Fixed 1-unit naive spread profit (can be negative when market is efficiently priced!)
     if req.relation == "IMPLIES":
-        # If B => A: buy A YES + B NO; if A => B: buy B YES + A NO
         unit_cost = (
             (req.market_a_yes_ask + req.market_b_no_ask + 2 * req.fee_per_leg)
             if req.source_is_b
@@ -188,8 +180,13 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
     else:
         fixed_unit_profit = None
 
+    unverified_profit = None
     if req.run_llm_verifier and (req.rules_a or req.rules_b):
-        verification = await verify_resolution_rules_adversarially(markets, edges)
+        verification, verified_edges = await verify_resolution_rules_adversarially(markets, edges)
+        if any(e.rejected for e in verified_edges):
+            _, _, u_feas, u_infeas = build_logic_graph_and_states(markets, edges)
+            naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=req.budget, fee_per_leg=req.fee_per_leg)
+            unverified_profit = naive_opt.guaranteed_min_profit
     else:
         verification = VerificationResult(
             passed=True,
@@ -198,33 +195,18 @@ async def run_calculator(req: CalculatorRequest) -> OpportunityCluster:
             counterexample=None,
             verifier_notes="Sandbox mode: resolution rules assumed CLEAR unless LLM Red-Team toggle is enabled.",
         )
+        verified_edges = edges
 
-    if verification.ambiguity == "INCOMPATIBLE":
-        _, aug_unverified, u_feas, u_infeas = build_logic_graph_and_states(markets, edges)
-        naive_opt = solve_arbitrage_lp(markets, u_feas, u_infeas, budget=req.budget, fee_per_leg=req.fee_per_leg)
-        for e in aug_unverified:
-            e.rejected = True
-        is_consistent, _, feas, infeas = build_logic_graph_and_states(markets, [])
-        optimization = solve_arbitrage_lp(
-            markets=markets,
-            feasible_states=feas,
-            infeasible_states=infeas,
-            budget=req.budget,
-            fee_per_leg=req.fee_per_leg,
-            unverified_headline_profit=naive_opt.guaranteed_min_profit,
-            fixed_unit_spread_profit=fixed_unit_profit,
-        )
-        final_edges = aug_unverified
-    else:
-        is_consistent, final_edges, feas, infeas = build_logic_graph_and_states(markets, edges)
-        optimization = solve_arbitrage_lp(
-            markets=markets,
-            feasible_states=feas,
-            infeasible_states=infeas,
-            budget=req.budget,
-            fee_per_leg=req.fee_per_leg,
-            fixed_unit_spread_profit=fixed_unit_profit,
-        )
+    is_consistent, final_edges, feas, infeas = build_logic_graph_and_states(markets, verified_edges)
+    optimization = solve_arbitrage_lp(
+        markets=markets,
+        feasible_states=feas,
+        infeasible_states=infeas,
+        budget=req.budget,
+        fee_per_leg=req.fee_per_leg,
+        unverified_headline_profit=unverified_profit,
+        fixed_unit_spread_profit=fixed_unit_profit,
+    )
 
     authority = evaluate_authority(
         verification=verification,

@@ -161,12 +161,14 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
             inferred_by="LLM_DISCOVERY",
             confidence=0.88,
             reasoning="False naive inference: announcing a definitive acquisition agreement implies deal completion by year-end.",
-            rejected=True,
+            rejected=False,
         )
     ]
     # 1) Compute headline profit UNDER the false unverified edge (shows what a naive bot would think!)
     _, _, false_feas, false_infeas = build_logic_graph_and_states(s2_markets, s2_false_edges)
     naive_opt = solve_arbitrage_lp(s2_markets, false_feas, false_infeas, budget=100.0, fee_per_leg=0.01)
+    # Mark edge deleted after Adversarial Verifier finds counterexample
+    s2_false_edges[0].rejected = True
 
     # 2) Adversarial Verifier finds counterexample (m1=True, m2=False) -> DELETE edge -> re-solve with 0 edges!
     s2_ver = VerificationResult(
@@ -227,8 +229,8 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
                 OrderbookLevel(price=0.44, size=20.0),
             ],
             resolution_source="Associated Press official race call",
-            end_date="2026-11-15T23:59:59Z",
-            rules_text="Resolves YES if the Associated Press officially calls the general election race for Candidate Alpha.",
+            end_date="2027-01-15T23:59:59Z",
+            rules_text="Resolves YES if the Associated Press officially calls the special election race for Candidate Alpha.",
         ),
         MarketInfo(
             id="m2",
@@ -243,8 +245,8 @@ def build_curated_scenarios() -> List[OpportunityCluster]:
                 OrderbookLevel(price=0.48, size=250.0),
             ],
             resolution_source="Associated Press official race call",
-            end_date="2026-11-15T23:59:59Z",
-            rules_text="Resolves YES if the Associated Press officially calls the general election race for Candidate Beta.",
+            end_date="2027-01-15T23:59:59Z",
+            rules_text="Resolves YES if the Associated Press officially calls the special election race for Candidate Beta.",
         ),
     ]
     s3_edges = [

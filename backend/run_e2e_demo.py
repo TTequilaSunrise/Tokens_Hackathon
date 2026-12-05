@@ -65,11 +65,11 @@ def format_cluster(c: dict) -> str:
         if opt.get("unverified_headline_profit") is not None
         else ""
     )
-    lock_str = (
-        f" | Lock={opt['capital_lock_days']}d (Ann.ROI={opt['annualized_roi_pct']:.1f}%)"
-        if opt.get("capital_lock_days")
-        else ""
-    )
+    if opt.get("capital_lock_days"):
+        ann = f" (Ann.ROI={opt['annualized_roi_pct']:.1f}%)" if opt.get("annualized_roi_pct") is not None else ""
+        lock_str = f" | Lock={opt['capital_lock_days']}d{ann}"
+    else:
+        lock_str = ""
     lines.append(
         f"   - Budget=${opt['budget']:.2f} | Fee=${opt['fee_per_leg']:.2f} | Cost=${opt['total_cost']:.2f} | "
         f"t*=${opt['guaranteed_min_profit']:.2f} ({opt['roi_pct']:.2f}% ROI){lock_str}{headline_str}"

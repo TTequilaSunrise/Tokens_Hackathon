@@ -134,18 +134,28 @@ async def discover_logical_relations(markets: List[MarketInfo]) -> List[LogicEdg
 async def verify_resolution_rules_adversarially(
     markets: List[MarketInfo],
     edges: List[LogicEdge],
-) -> VerificationResult:
+) -> tuple[VerificationResult, List[LogicEdge]]:
     """
-    Adversarial Verification Agent (Red Team): inspects COMPLETE untruncated `rules_text`
-    to classify rule compatibility as CLEAR, AMBIGUOUS, or INCOMPATIBLE.
+    Per-edge Adversarial Verification Agent (Red Team): inspects COMPLETE untruncated
+    `rules_text` and evaluates EACH edge individually.
+      - Only marks an edge INCOMPATIBLE (deleted) if a concrete counterexample world state exists.
+      - Wording/oracle differences without strict logical failure downgrade to AMBIGUOUS (human review)
+        while preserving valid edges in the cluster.
+    Returns: (VerificationResult, updated_edges)
     """
-    if not edges:
-        return VerificationResult(
-            passed=False,
-            ambiguity="INCOMPATIBLE",
-            resolution_rules_compatible=True,
-            counterexample="No strict logical constraints found between these markets.",
-            verifier_notes="Discovery Agent found no verifiable logical edges.",
+    active_edges = [e for e in edges if not e.rejected and e.inferred_by != "Z3_TRANSITIVE"]
+    already_rejected = [e for e in edges if e.rejected]
+
+    if not active_edges:
+        return (
+            VerificationResult(
+                passed=False,
+                ambiguity="INCOMPATIBLE",
+                resolution_rules_compatible=True,
+                counterexample="No valid logical constraints remain after deterministic filtering.",
+                verifier_notes="No verifiable edges left to audit.",
+            ),
+            edges,
         )
 
     market_details = [
@@ -154,53 +164,90 @@ async def verify_resolution_rules_adversarially(
             "question": m.question,
             "resolution_source": m.resolution_source,
             "end_date": m.end_date,
-            "rules_text": m.rules_text,  # Full untruncated text!
+            "rules_text": m.rules_text,  # Full untruncated text
         }
         for m in markets
     ]
     proposed_edges = [
-        {"source": e.source, "target": e.target, "relation": e.relation, "reasoning": e.reasoning}
-        for e in edges
-        if e.inferred_by != "Z3_TRANSITIVE"
+        {"idx": i, "source": e.source, "target": e.target, "relation": e.relation, "reasoning": e.reasoning}
+        for i, e in enumerate(active_edges)
     ]
 
     system_prompt = (
         "You are the Adversarial Verification Agent (Red Team Auditor) in LogicArb.\n"
-        "Your job is to PROTECT capital by trying to FALSIFY the Discovery Agent's proposed logical relations.\n"
-        "Carefully compare the COMPLETE `rules_text`, `resolution_source`, and `end_date` across markets on 4 dimensions:\n"
-        "1. Oracle Source (e.g., SEC filing vs news consensus)\n"
-        "2. Cutoff Timezone & Exact Deadline (e.g., UTC vs ET, or 'announced by' vs 'completed by')\n"
-        "3. Threshold / Definition Drift\n"
-        "4. Edge-case Cancellation / Void Clauses\n\n"
-        "Classify `ambiguity` as one of:\n"
-        "- CLEAR: rules are strictly aligned; no realistic counterexample breaks the logical relation.\n"
-        "- AMBIGUOUS: logic likely holds, but minor wording ambiguity or edge-case subjectivity warrants human review.\n"
-        "- INCOMPATIBLE: you found a concrete counterexample where the claimed logical relation fails.\n\n"
+        "Audit EACH proposed logical edge individually against the COMPLETE `rules_text`, `resolution_source`, and `end_date`.\n"
+        "For each edge (by `idx`), assign `verdict`:\n"
+        "- CLEAR: rules align cleanly and the logical relation strictly holds.\n"
+        "- AMBIGUOUS: logic likely holds, but minor wording/oracle phrasing differences exist (flag for human review; do NOT delete edge).\n"
+        "- INCOMPATIBLE: you can construct a concrete, realistic world-state counterexample (e.g. {\"m1\": true, \"m2\": false}) "
+        "where the relation strictly fails due to conflicting definitions/scope (DELETE ONLY this edge).\n\n"
         "Return ONLY JSON:\n"
-        "{\"passed\": true, \"ambiguity\": \"CLEAR\", \"resolution_rules_compatible\": true, "
-        "\"counterexample\": null, \"verifier_notes\": \"...\"}"
+        "{\n"
+        "  \"edge_verdicts\": [\n"
+        "    {\"idx\": 0, \"verdict\": \"CLEAR\", \"counterexample\": null, \"counterexample_state\": null, \"reason\": \"...\"}\n"
+        "  ],\n"
+        "  \"summary_notes\": \"...\"\n"
+        "}"
     )
 
     user_prompt = json.dumps(
-        {"markets": market_details, "proposed_relations": proposed_edges},
+        {"markets": market_details, "proposed_edges": proposed_edges},
         indent=2,
     )
 
     result = await _call_gemini_json(system_prompt, user_prompt)
-    ambiguity = str(result.get("ambiguity", "INCOMPATIBLE")).upper()
-    if ambiguity not in ("CLEAR", "AMBIGUOUS", "INCOMPATIBLE"):
-        ambiguity = "CLEAR" if result.get("passed") else "INCOMPATIBLE"
+    verdicts_by_idx = {int(v["idx"]): v for v in result.get("edge_verdicts", []) if "idx" in v}
 
-    compatible = bool(result.get("resolution_rules_compatible", ambiguity != "INCOMPATIBLE"))
-    passed = bool(result.get("passed", ambiguity == "CLEAR")) and compatible and (ambiguity != "INCOMPATIBLE")
-    counterexample = result.get("counterexample")
-    if isinstance(counterexample, str) and not counterexample.strip():
-        counterexample = None
+    updated_edges: List[LogicEdge] = []
+    any_ambiguous = False
+    any_incompatible = False
+    first_counterexample = None
+    first_ce_state = None
+    kept_count = 0
 
-    return VerificationResult(
-        passed=passed,
-        ambiguity=ambiguity,  # type: ignore[arg-type]
-        resolution_rules_compatible=compatible,
-        counterexample=counterexample,
-        verifier_notes=str(result.get("verifier_notes", "")),
+    for i, e in enumerate(active_edges):
+        v = verdicts_by_idx.get(i, {"verdict": "CLEAR"})
+        verdict = str(v.get("verdict", "CLEAR")).upper()
+        if verdict == "INCOMPATIBLE":
+            any_incompatible = True
+            ce = v.get("counterexample") or v.get("reason") or f"Edge {e.source} -> {e.target} failed verification."
+            if not first_counterexample:
+                first_counterexample = str(ce)
+                ce_st = v.get("counterexample_state")
+                if isinstance(ce_st, dict):
+                    first_ce_state = {str(k): bool(val) for k, val in ce_st.items()}
+            updated_edges.append(
+                e.model_copy(update={"rejected": True, "reasoning": f"[VERIFIER DELETED] {ce}"})
+            )
+        else:
+            if verdict == "AMBIGUOUS":
+                any_ambiguous = True
+            kept_count += 1
+            updated_edges.append(e)
+
+    updated_edges.extend(already_rejected)
+
+    if kept_count == 0 and any_incompatible:
+        overall_ambiguity = "INCOMPATIBLE"
+        passed = False
+        compatible = False
+    elif any_ambiguous or any_incompatible:
+        overall_ambiguity = "AMBIGUOUS"
+        passed = True
+        compatible = True
+    else:
+        overall_ambiguity = "CLEAR"
+        passed = True
+        compatible = True
+
+    return (
+        VerificationResult(
+            passed=passed,
+            ambiguity=overall_ambiguity,  # type: ignore[arg-type]
+            resolution_rules_compatible=compatible,
+            counterexample=first_counterexample,
+            counterexample_state=first_ce_state,
+            verifier_notes=str(result.get("summary_notes", "")),
+        ),
+        updated_edges,
     )
