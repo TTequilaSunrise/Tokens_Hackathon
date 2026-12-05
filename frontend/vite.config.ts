@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    host: true,
+    allowedHosts: ['.coder.c1.workshop.cdr.dev'],
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',
