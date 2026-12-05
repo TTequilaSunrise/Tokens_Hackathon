@@ -28,15 +28,19 @@ Graduated Authority Gate (AUTO_EXECUTE / HUMAN_APPROVAL / REJECTED / NO_TRADE)
 Proof Certificate + SHA-256 Hash-Chained Paper Trading Ledger
 ```
 
-## Quick Start (Backend)
+## Quick Start
 
+### 1. Backend (FastAPI + Z3 + SciPy LP + SSE Stream)
 ```bash
 pip install -r backend/requirements.txt
-cp .env.example .env   # set GEMINI_API_KEY
-python3 scripts/check_apis.py
-python3 backend/run_e2e_demo.py
-python3 backend/run_ablation.py
+export GEMINI_API_KEY="your_key"
 uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+
+### 2. Frontend (React + Vite Dark Quant Terminal + Live SSE Streaming Board)
+```bash
+npm --prefix frontend install
+npm --prefix frontend run dev   # http://localhost:5173 (auto-proxies /api to :8000)
 ```
 
 ## API Endpoints
@@ -44,10 +48,11 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 - `GET /api/health` — Service health & cache status
 - `GET /api/opportunities` — Live + 3 curated proof-carrying demos
 - `POST /api/scan-live` — Real-time Polymarket Gamma + L2 CLOB + Gemini + Z3 + LP scan
-- `POST /api/calculator` — Interactive stress-test sandbox (fixed-unit spread vs. LP $t^* \ge 0$ + optional live red-team verifier)
+- `GET /api/stream` — Server-Sent Events (SSE) live streaming Polymarket L2 + hot-path Z3/LP board
+- `POST /api/calculator` — Interactive stress-test sandbox (fixed-unit spread vs. LP $t^* \ge 0$ + live red-team verifier)
 - `POST /api/approve/{cluster_id}` / `POST /api/reject/{cluster_id}` — Human-in-the-loop authority actions
 - `GET /api/ledger` — SHA-256 hash-chained paper trading & circuit-break audit log
-- `GET /api/ablation` — 4-variant controlled ablation benchmark report
+- `GET /api/ablation` & `GET /api/gold-eval` — 4-variant ablation & 30-pair gold-set Precision/Recall/F1 reports
 
 ## Reproducible Evidence
 

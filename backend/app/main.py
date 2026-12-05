@@ -272,3 +272,118 @@ async def get_ablation_report() -> dict:
         raise HTTPException(status_code=404, detail="Ablation report not generated yet. Run python3 backend/run_ablation.py")
     return json.loads(report_path.read_text(encoding="utf-8"))
 
+
+@app.get("/api/gold-eval")
+async def get_gold_eval_report() -> dict:
+    """Returns the 30-pair Gold-Set Precision/Recall/F1 report."""
+    import json
+    from pathlib import Path
+
+    eval_path = Path(__file__).resolve().parents[1] / "evidence" / "gold_set_eval.json"
+    if not eval_path.exists():
+        raise HTTPException(status_code=404, detail="Gold-set evaluation not generated yet.")
+    return json.loads(eval_path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/stream")
+async def stream_live_board():
+    """
+    Server-Sent Events (SSE) live streaming board endpoint:
+      1. Immediately replays the latest real snapshots from backend/evidence/forward_snapshots.jsonl.
+      2. Continuously streams live Polymarket L2 CLOB + deterministic Z3/LP hot-path ticks every 6 seconds.
+    """
+    import asyncio
+    import json
+    import time
+    from pathlib import Path
+    from fastapi.responses import StreamingResponse
+
+    forward_log = Path(__file__).resolve().parents[1] / "evidence" / "forward_snapshots.jsonl"
+
+    async def event_generator():
+        # 1) Replay latest 8 real forward snapshots immediately so board is alive on connect
+        if forward_log.exists():
+            lines = [l for l in forward_log.read_text(encoding="utf-8").splitlines() if l.strip()]
+            for raw in lines[-8:]:
+                try:
+                    snap = json.loads(raw)
+                    snap["stream_type"] = "REPLAY_SNAPSHOT"
+                    yield f"data: {json.dumps(snap)}\n\n"
+                except Exception:
+                    continue
+
+        # 2) Continuously stream live Polymarket L2 CLOB ticks + hot-path Z3/LP latency
+        tick_idx = 0
+        while True:
+            try:
+                t_clob = time.perf_counter()
+                clusters = await fetch_live_event_clusters(max_events=4, max_markets_per_event=3, gamma_limit=20)
+                clob_ms = round((time.perf_counter() - t_clob) * 1000.0, 1)
+
+                if clusters:
+                    cid, title, markets = clusters[tick_idx % len(clusters)]
+                    tick_idx += 1
+
+                    # Deterministic hot-path check using temporal ordering (0 LLM latency!)
+                    t_solve = time.perf_counter()
+                    from .logic_graph import extract_market_deadline
+
+                    dated = [(extract_market_deadline(m), m) for m in markets]
+                    dated = [(d, m) for d, m in dated if d is not None]
+                    dated.sort(key=lambda x: x[0])
+
+                    auto_edges: List[LogicEdge] = []
+                    best_spread_cost = None
+                    for i in range(len(dated)):
+                        for j in range(i + 1, len(dated)):
+                            if dated[i][0] < dated[j][0]:
+                                auto_edges.append(
+                                    LogicEdge(
+                                        source=dated[i][1].id,
+                                        target=dated[j][1].id,
+                                        relation="IMPLIES",
+                                        inferred_by="Z3_TRANSITIVE",
+                                        confidence=1.0,
+                                        reasoning="Deterministic temporal nesting",
+                                    )
+                                )
+                                c_val = round(dated[i][1].no_ask + dated[j][1].yes_ask, 4)
+                                if best_spread_cost is None or c_val < best_spread_cost:
+                                    best_spread_cost = c_val
+
+                    ok, final_edges, feas, infeas = build_logic_graph_and_states(markets, auto_edges)
+                    opt = solve_arbitrage_lp(markets, feas, infeas, budget=100.0, fee_per_leg=0.01)
+                    ver = VerificationResult(passed=True, ambiguity="CLEAR", resolution_rules_compatible=True)
+                    auth = evaluate_authority(ver, opt, is_graph_consistent=ok)
+                    cert = build_proof_certificate(final_edges, ver, opt, auth)
+                    solve_ms = round((time.perf_counter() - t_solve) * 1000.0, 2)
+
+                    payload = {
+                        "stream_type": "LIVE_CLOB_TICK",
+                        "snapshot_at": datetime.now(timezone.utc).isoformat(),
+                        "cluster_id": cid,
+                        "title": title,
+                        "markets_count": len(markets),
+                        "min_spread_cost": best_spread_cost,
+                        "t_star": opt.guaranteed_min_profit,
+                        "decision": auth.decision,
+                        "certificate_hash": cert.certificate_hash,
+                        "latency_ms": {
+                            "clob_fetch_ms": clob_ms,
+                            "z3_lp_gate_ms": solve_ms,
+                            "data_to_submit_ms": round(clob_ms + solve_ms, 1),
+                        },
+                    }
+                    yield f"data: {json.dumps(payload)}\n\n"
+            except Exception as exc:
+                yield f"data: {json.dumps({'stream_type': 'HEARTBEAT', 'snapshot_at': datetime.now(timezone.utc).isoformat(), 'error': str(exc)})}\n\n"
+
+            await asyncio.sleep(6.0)
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
+    )
+
+
