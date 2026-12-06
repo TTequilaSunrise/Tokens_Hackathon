@@ -19,4 +19,5 @@ frontend/dist/
 *.log
 backend/audit_log.jsonl
 backend/cache/
+backend/data/
 .DS_Store
